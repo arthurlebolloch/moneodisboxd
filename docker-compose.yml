@@ -1,0 +1,70 @@
+# Starts MongoDB, Neo4j and Redis. Data lives in named volumes, so it survives restarts.
+# Passwords come from the .env file (copy .env.example to .env first).
+
+services:
+  mongo:
+    image: mongo:7
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_USER:?Copy .env.example to .env}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_PASSWORD:?Copy .env.example to .env}
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: 'mongosh --quiet -u "$$MONGO_INITDB_ROOT_USERNAME" -p "$$MONGO_INITDB_ROOT_PASSWORD" --authenticationDatabase admin --eval "db.runCommand({ping:1}).ok" | grep -q 1'
+      interval: 5s
+      timeout: 10s
+      retries: 20
+      start_period: 10s
+
+  neo4j:
+    image: neo4j:5
+    environment:
+      NEO4J_AUTH: neo4j/${NEO4J_PASSWORD:?Copy .env.example to .env}
+      NEO4J_server_memory_heap_max__size: 512M
+    ports:
+      - "7474:7474"   # Neo4j Browser
+      - "7687:7687"   # bolt
+    volumes:
+      - neo4j_data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "cypher-shell -u neo4j -p ${NEO4J_PASSWORD} 'RETURN 1' || exit 1"]
+      interval: 10s
+      timeout: 10s
+      retries: 20
+      start_period: 20s
+
+  redis:
+    image: redis:7
+    command: ["redis-server", "--requirepass", "${REDIS_PASSWORD:?Copy .env.example to .env}", "--appendonly", "yes"]
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "REDISCLI_AUTH=${REDIS_PASSWORD} redis-cli ping | grep -q PONG"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # Not started by `docker compose up`. Run it on demand, see README.
+  builder:
+    build: .
+    profiles: ["tools"]
+    env_file: .env
+    environment:
+      MONGO_HOST: mongo
+      NEO4J_HOST: neo4j
+      REDIS_HOST: redis
+    volumes:
+      - .:/app
+    depends_on:
+      mongo: {condition: service_healthy}
+      neo4j: {condition: service_healthy}
+      redis: {condition: service_healthy}
+
+volumes:
+  mongo_data:
+  neo4j_data:
+  redis_data:
