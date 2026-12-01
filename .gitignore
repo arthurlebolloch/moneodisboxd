@@ -2,3 +2,5 @@
 __pycache__/
 *.pyc
 .venv/
+media/*
+!media/.gitkeep

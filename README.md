@@ -1,51 +1,68 @@
-# Build kit: Docker Compose + build script
+# Docker Compose and build script
 
-## Quick start
+Starts MongoDB, Neo4j and Redis and fills them.
 
-bash
-cp .env.example .env          
-docker compose up -d          # starts MongoDB, Neo4j and Redis
+## Run
+
+```bash
+cp .env.example .env        # then change the passwords
+docker compose up -d
 docker compose run --rm builder python build.py --mode initial
+```
 
+The data is stored in docker volumes, so it is still there after a restart.
+`docker compose down -v` deletes everything.
 
-Data is kept in named volumes, so it survives `docker compose down` and restarts.
-`docker compose down -v` erases it.
+To run the script from your own machine instead:
 
-You can also run the script from your own machine (the databases are published on the usual ports):
-
-bash
+```bash
 pip install -r requirements.txt
-set -a; source .env; set +a   # load the passwords
+export $(grep -v '^#' .env | xargs)
 python build.py --mode initial
-
+```
 
 ## The two modes
 
+- `initial`: loads MongoDB, then builds Neo4j, then Redis. It stops if MongoDB already has films (add `--force` to load anyway).
+- `rebuild`: MongoDB is not touched. Neo4j and Redis are emptied and rebuilt from it. It stops if MongoDB is empty.
 
-| `--mode initial` | Loads MongoDB, then builds Neo4j, then builds Redis. Refuses to run if MongoDB already has films (add `--force` to override). |
-| `--mode rebuild` | Leaves MongoDB untouched. Wipes and rebuilds Neo4j and Redis from it. Refuses to run if MongoDB is empty. |
+After a rebuild the Redis cache keys (`film:{id}`, `film:{id}:card`, `person:{id}`, `review:{id}`, `review:{id}:latest_comments`) are empty. This is normal, the API fills them when the pages are visited. Only the counters and rankings are rebuilt.
 
-After a rebuild the Redis **cache** keys (`film:{id}`, `film:{id}:card`, `person:{id}`, `review:{id}`, `review:{id}:latest_comments`) are empty on purpose: the API refills them on the first visit. Only the live data is rebuilt.
+## What each part has to provide
 
-Useful options: `--strict` fails if a part is missing (default: it is skipped with a warning).
+One file per part in `builders/`, with a `build` function. The script opens the connections and gives them to the function.
 
-## Contract for the three parts
+```
+builders/mongo_builder.py   build(mongo_db)
+builders/neo4j_builder.py   build(mongo_db, neo4j_driver)
+builders/redis_builder.py   build(mongo_db, redis_client)
+```
 
-One file per part, **exactly these paths** (so the branches never touch the same file):
+- Don't open your own connection and don't write any password in the code, use the ones you receive.
+- `build` empties what it owns and rebuilds everything, so it can be run twice without duplicates.
+- The Neo4j and Redis parts only read MongoDB.
+- Collections, labels and keys must be named exactly like in the project doc.
+- Don't name a file or a folder `neo4j.py`, `redis.py` or `pymongo`: Python would import it instead of the library.
+- If a part is missing, the script prints a message and skips it.
 
+## Images
 
-| `builders/mongo_builder.py` | Arthur | `build(mongo_db)` |
-| `builders/neo4j_builder.py` | Sara | `build(mongo_db, neo4j_driver)` |
-| `builders/redis_builder.py` | Sofiane | `build(mongo_db, redis_client)` |
+Posters and profile pictures are files, not data in the databases (the `file_path` fields).
+They go in the `media/` folder at the root of the repo. It is not committed (see `.gitignore`).
+The paths stored in MongoDB are relative to this folder, for example `posters/<film_id>.jpg`.
+The folder is inside the repo, so the builder container sees it (`.:/app`), and the API container will have to mount it too.
 
-- `mongo_db` is a `pymongo` database, `neo4j_driver` a `neo4j` driver, `redis_client` a `redis.Redis` created with `decode_responses=True`.
-- **Never open your own connection and never hardcode a host or a password.** Use the objects you receive.
-- `build` must **wipe what it owns, then rebuild**, so it can be run twice without duplicates.
-  - Mongo: drop and reload the collections of the doc, then create the indexes.
-  - Neo4j: delete all nodes and relationships, create the constraints (`IF NOT EXISTS`), then rebuild everything from MongoDB.
-  - Redis: delete all the keys of the doc, then rebuild the live data from MongoDB.
-- The Neo4j and Redis parts only **read** MongoDB.
-- Collection names, field names, labels and key patterns must be exactly the ones in the project doc.
-- If something goes wrong, raise an exception. The script prints which part failed.
-- Put helper code in other files or folders with other names. **Never name a file or folder `neo4j`, `redis` or `pymongo`**: it would hide the real libraries.
-- No `__init__.py` is needed in `builders/`.
+## Rules for a rebuild
+
+After a rebuild, the numbers must be the same as when the API updates them live. So:
+
+- only the latest rating of each user for each film counts (`rating_sum` and `rating_count` in Redis, `RATED` in Neo4j), diary entries without a rating don't count
+- `film:{id}:stats` `like_count` = likes of the film, `review:{id}:like_count` = likes of the review
+- `recent_reviews` only keeps the N latest, `trending:films:{week}` is built for the current week
+- the counters and rankings have no TTL, only the weekly trending keys expire
+
+The meaning of "latest" (`watched_at` or `created_at`) has to be the same everywhere, the API included.
+
+## Ports
+
+The ports of the three databases are only open on your own machine (`127.0.0.1`), nobody else on the network can reach them.
