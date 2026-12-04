@@ -335,13 +335,13 @@ def check(films, people, users, entries, likes, follows):
         assert all(r["type"] in RELEASE_TYPES.values() for r in f["releases"])
     for u in users:
         assert len(u["favorites"]) <= 4 and set(u["favorites"]) <= film_ids
+    created = {u["_id"]: u["created_at"] for u in users}
     for e in entries:
         assert e["user_id"] in user_ids and e["film_id"] in film_ids
         assert e["rating"] is None or (0.5 <= e["rating"] <= 5 and e["rating"] * 2 == int(e["rating"] * 2))
         assert e["watched_at"] <= e["created_at"] <= AS_OF
         for c in e["comments"]:
-            assert c["user_id"] in user_ids and e["created_at"] <= c["date"]
-    created = {u["_id"]: u["created_at"] for u in users}
+            assert c["user_id"] in user_ids and e["created_at"] <= c["date"] and c["date"] >= created[c["user_id"]]
     keys = [(l["user_id"], l["target_type"], l["target_id"]) for l in likes]
     assert len(keys) == len(set(keys)), "a user likes the same thing twice"
     for l in likes:
