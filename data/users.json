@@ -1,0 +1,1192 @@
+[
+ {
+  "_id": {
+   "$oid": "68f4fd4b0000000000000001"
+  },
+  "username": "johnsonjoshua",
+  "password": "$2b$10$JgXfCwLyajMNWgoltpQnJusce9i937im8qTSsXxd1Xr2qFsaNet0e",
+  "profile_picture": "avatars/1.png",
+  "favorites": [
+   299534,
+   10138,
+   122,
+   58
+  ],
+  "created_at": {
+   "$date": "2025-10-19T15:01:31.772Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "68f769100000000000000002"
+  },
+  "username": "donaldgarcia",
+  "password": "$2b$10$JgXfCwLyajMNWgoltpQnJusce9i937im8qTSsXxd1Xr2qFsaNet0e",
+  "profile_picture": "avatars/2.png",
+  "favorites": [
+   6479,
+   497,
+   550,
+   274
+  ],
+  "created_at": {
+   "$date": "2025-10-21T11:05:52.276Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "678e29a60000000000000003"
+  },
+  "username": "garzaanthony",
+  "password": "$2b$10$JgXfCwLyajMNWgoltpQnJusce9i937im8qTSsXxd1Xr2qFsaNet0e",
+  "profile_picture": "avatars/3.png",
+  "favorites": [
+   106646,
+   425,
+   863,
+   165
+  ],
+  "created_at": {
+   "$date": "2025-01-20T10:47:02.990Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "6866a7880000000000000004"
+  },
+  "username": "robinsonwilliam",
+  "password": "$2b$10$JgXfCwLyajMNWgoltpQnJusce9i937im8qTSsXxd1Xr2qFsaNet0e",
+  "profile_picture": "avatars/4.png",
+  "favorites": [
+   120,
+   324857,
+   218,
+   497
+  ],
+  "created_at": {
+   "$date": "2025-07-03T15:53:44.380Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "685e032f0000000000000005"
+  },
+  "username": "hoffmanjennifer",
+  "password": "$2b$10$JgXfCwLyajMNWgoltpQnJusce9i937im8qTSsXxd1Xr2qFsaNet0e",
+  "profile_picture": "avatars/5.png",
+  "favorites": [
+   269149,
+   120467,
+   637,
+   165
+  ],
+  "created_at": {
+   "$date": "2025-06-27T02:34:23.534Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "680c39ae0000000000000006"
+  },
+  "username": "lrobinson",
+  "password": "$2b$10$JgXfCwLyajMNWgoltpQnJusce9i937im8qTSsXxd1Xr2qFsaNet0e",
+  "profile_picture": null,
+  "favorites": [
+   121,
+   1726,
+   767,
+   122
+  ],
+  "created_at": {
+   "$date": "2025-04-26T01:41:02.514Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "67e1958c0000000000000007"
+  },
+  "username": "lisa02",
+  "password": "$2b$10$JgXfCwLyajMNWgoltpQnJusce9i937im8qTSsXxd1Xr2qFsaNet0e",
+  "profile_picture": null,
+  "favorites": [
+   1891,
+   752,
+   496243,
+   284052
+  ],
+  "created_at": {
+   "$date": "2025-03-24T17:25:32.463Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "68ee829e0000000000000008"
+  },
+  "username": "jpeterson",
+  "password": "$2b$10$JgXfCwLyajMNWgoltpQnJusce9i937im8qTSsXxd1Xr2qFsaNet0e",
+  "profile_picture": "avatars/8.png",
+  "favorites": [
+   1124,
+   273248,
+   12445,
+   346364
+  ],
+  "created_at": {
+   "$date": "2025-10-14T17:04:30.638Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "6773d63d0000000000000009"
+  },
+  "username": "susanrogers",
+  "password": "$2b$10$JgXfCwLyajMNWgoltpQnJusce9i937im8qTSsXxd1Xr2qFsaNet0e",
+  "profile_picture": "avatars/9.png",
+  "favorites": [
+   1726,
+   1891,
+   500,
+   680
+  ],
+  "created_at": {
+   "$date": "2024-12-31T11:32:13.917Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "6858d7ff000000000000000a"
+  },
+  "username": "jamesmichael",
+  "password": "$2b$10$JgXfCwLyajMNWgoltpQnJusce9i937im8qTSsXxd1Xr2qFsaNet0e",
+  "profile_picture": "avatars/10.png",
+  "favorites": [
+   11324,
+   75656,
+   210577,
+   10193
+  ],
+  "created_at": {
+   "$date": "2025-06-23T04:28:47.554Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "68e2b534000000000000000b"
+  },
+  "username": "cassandra07",
+  "password": "$2b$10$JgXfCwLyajMNWgoltpQnJusce9i937im8qTSsXxd1Xr2qFsaNet0e",
+  "profile_picture": "avatars/11.png",
+  "favorites": [
+   299536,
+   274,
+   324857,
+   157336
+  ],
+  "created_at": {
+   "$date": "2025-10-05T18:13:08.110Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "68549073000000000000000c"
+  },
+  "username": "dudleynicholas",
+  "password": "$2b$10$JgXfCwLyajMNWgoltpQnJusce9i937im8qTSsXxd1Xr2qFsaNet0e",
+  "profile_picture": null,
+  "favorites": [
+   500,
+   245891,
+   155,
+   694
+  ],
+  "created_at": {
+   "$date": "2025-06-19T22:34:27.441Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "677ebdbd000000000000000d"
+  },
+  "username": "maria95",
+  "password": "$2b$10$JgXfCwLyajMNWgoltpQnJusce9i937im8qTSsXxd1Xr2qFsaNet0e",
+  "profile_picture": "avatars/13.png",
+  "favorites": [
+   675,
+   129,
+   10195,
+   118
+  ],
+  "created_at": {
+   "$date": "2025-01-08T18:02:37.933Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "67902f96000000000000000e"
+  },
+  "username": "janetwilliams",
+  "password": "$2b$10$JgXfCwLyajMNWgoltpQnJusce9i937im8qTSsXxd1Xr2qFsaNet0e",
+  "profile_picture": "avatars/14.png",
+  "favorites": [
+   101,
+   857,
+   240,
+   466272
+  ],
+  "created_at": {
+   "$date": "2025-01-21T23:36:54.984Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "6750926a000000000000000f"
+  },
+  "username": "kendragalloway",
+  "password": "$2b$10$JgXfCwLyajMNWgoltpQnJusce9i937im8qTSsXxd1Xr2qFsaNet0e",
+  "profile_picture": null,
+  "favorites": [
+   640,
+   106646,
+   603,
+   100402
+  ],
+  "created_at": {
+   "$date": "2024-12-04T17:33:30.238Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "676b706d0000000000000010"
+  },
+  "username": "michellejames",
+  "password": "$2b$10$JgXfCwLyajMNWgoltpQnJusce9i937im8qTSsXxd1Xr2qFsaNet0e",
+  "profile_picture": "avatars/16.png",
+  "favorites": [
+   152601,
+   1124,
+   244786,
+   424
+  ],
+  "created_at": {
+   "$date": "2024-12-25T02:39:41.426Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "6891dac00000000000000011"
+  },
+  "username": "xreid",
+  "password": "$2b$10$JgXfCwLyajMNWgoltpQnJusce9i937im8qTSsXxd1Xr2qFsaNet0e",
+  "profile_picture": "avatars/17.png",
+  "favorites": [
+   155,
+   77338,
+   862,
+   120467
+  ],
+  "created_at": {
+   "$date": "2025-08-05T10:19:44.167Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "67f665cc0000000000000012"
+  },
+  "username": "mitchellclark",
+  "password": "$2b$10$JgXfCwLyajMNWgoltpQnJusce9i937im8qTSsXxd1Xr2qFsaNet0e",
+  "profile_picture": "avatars/18.png",
+  "favorites": [
+   299536,
+   329,
+   603,
+   280
+  ],
+  "created_at": {
+   "$date": "2025-04-09T12:19:24.349Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "68d9b4f30000000000000013"
+  },
+  "username": "jacqueline19",
+  "password": "$2b$10$JgXfCwLyajMNWgoltpQnJusce9i937im8qTSsXxd1Xr2qFsaNet0e",
+  "profile_picture": "avatars/19.png",
+  "favorites": [
+   425,
+   1895,
+   634649,
+   675
+  ],
+  "created_at": {
+   "$date": "2025-09-28T22:21:39.375Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "68b9d5c00000000000000014"
+  },
+  "username": "amandasanchez",
+  "password": "$2b$10$JgXfCwLyajMNWgoltpQnJusce9i937im8qTSsXxd1Xr2qFsaNet0e",
+  "profile_picture": "avatars/20.png",
+  "favorites": [
+   185,
+   218,
+   137113,
+   157336
+  ],
+  "created_at": {
+   "$date": "2025-09-04T18:09:04.267Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "67f0b24d0000000000000015"
+  },
+  "username": "ogray",
+  "password": "$2b$10$JgXfCwLyajMNWgoltpQnJusce9i937im8qTSsXxd1Xr2qFsaNet0e",
+  "profile_picture": "avatars/21.png",
+  "favorites": [
+   244786,
+   238,
+   273248,
+   489
+  ],
+  "created_at": {
+   "$date": "2025-04-05T04:32:13.926Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "68fe5b6d0000000000000016"
+  },
+  "username": "gabriellecameron",
+  "password": "$2b$10$JgXfCwLyajMNWgoltpQnJusce9i937im8qTSsXxd1Xr2qFsaNet0e",
+  "profile_picture": "avatars/22.png",
+  "favorites": [
+   313369,
+   24428,
+   284053,
+   299534
+  ],
+  "created_at": {
+   "$date": "2025-10-26T17:33:33.896Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "687c39ec0000000000000017"
+  },
+  "username": "perezantonio",
+  "password": "$2b$10$JgXfCwLyajMNWgoltpQnJusce9i937im8qTSsXxd1Xr2qFsaNet0e",
+  "profile_picture": "avatars/23.png",
+  "favorites": [
+   12,
+   118,
+   62177,
+   150540
+  ],
+  "created_at": {
+   "$date": "2025-07-20T00:35:56.109Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "676f837f0000000000000018"
+  },
+  "username": "richard13",
+  "password": "$2b$10$JgXfCwLyajMNWgoltpQnJusce9i937im8qTSsXxd1Xr2qFsaNet0e",
+  "profile_picture": "avatars/24.png",
+  "favorites": [
+   218,
+   19995,
+   85,
+   558
+  ],
+  "created_at": {
+   "$date": "2024-12-28T04:50:07.082Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "68d28dd80000000000000019"
+  },
+  "username": "jason76",
+  "password": "$2b$10$JgXfCwLyajMNWgoltpQnJusce9i937im8qTSsXxd1Xr2qFsaNet0e",
+  "profile_picture": "avatars/25.png",
+  "favorites": [
+   12,
+   299536,
+   157336,
+   383498
+  ],
+  "created_at": {
+   "$date": "2025-09-23T12:08:56.718Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "67a3d009000000000000001a"
+  },
+  "username": "ithomas",
+  "password": "$2b$10$JgXfCwLyajMNWgoltpQnJusce9i937im8qTSsXxd1Xr2qFsaNet0e",
+  "profile_picture": "avatars/26.png",
+  "favorites": [
+   339403,
+   238,
+   497,
+   240
+  ],
+  "created_at": {
+   "$date": "2025-02-05T20:54:33.405Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "68223313000000000000001b"
+  },
+  "username": "julieryan",
+  "password": "$2b$10$JgXfCwLyajMNWgoltpQnJusce9i937im8qTSsXxd1Xr2qFsaNet0e",
+  "profile_picture": "avatars/27.png",
+  "favorites": [
+   674,
+   122,
+   16869,
+   205596
+  ],
+  "created_at": {
+   "$date": "2025-05-12T17:42:43.389Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "6875c284000000000000001c"
+  },
+  "username": "zhurst",
+  "password": "$2b$10$JgXfCwLyajMNWgoltpQnJusce9i937im8qTSsXxd1Xr2qFsaNet0e",
+  "profile_picture": "avatars/28.png",
+  "favorites": [
+   269149,
+   634649,
+   13,
+   675
+  ],
+  "created_at": {
+   "$date": "2025-07-15T02:52:52.847Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "68236800000000000000001d"
+  },
+  "username": "jeffrey28",
+  "password": "$2b$10$JgXfCwLyajMNWgoltpQnJusce9i937im8qTSsXxd1Xr2qFsaNet0e",
+  "profile_picture": "avatars/29.png",
+  "favorites": [
+   324857,
+   127585,
+   271110,
+   281957
+  ],
+  "created_at": {
+   "$date": "2025-05-13T15:40:48.389Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "682858e4000000000000001e"
+  },
+  "username": "ddavis",
+  "password": "$2b$10$JgXfCwLyajMNWgoltpQnJusce9i937im8qTSsXxd1Xr2qFsaNet0e",
+  "profile_picture": "avatars/30.png",
+  "favorites": [
+   339403,
+   263115,
+   284053,
+   603
+  ],
+  "created_at": {
+   "$date": "2025-05-17T09:37:40.886Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "6746ac41000000000000001f"
+  },
+  "username": "hernandezernest",
+  "password": "$2b$10$JgXfCwLyajMNWgoltpQnJusce9i937im8qTSsXxd1Xr2qFsaNet0e",
+  "profile_picture": null,
+  "favorites": [
+   18785,
+   106646,
+   637,
+   120467
+  ],
+  "created_at": {
+   "$date": "2024-11-27T05:21:05.722Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "684b8ca80000000000000020"
+  },
+  "username": "ycarlson",
+  "password": "$2b$10$JgXfCwLyajMNWgoltpQnJusce9i937im8qTSsXxd1Xr2qFsaNet0e",
+  "profile_picture": "avatars/32.png",
+  "favorites": [
+   122,
+   121,
+   19995,
+   634649
+  ],
+  "created_at": {
+   "$date": "2025-06-13T02:27:52.848Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "68cbd2010000000000000021"
+  },
+  "username": "dcarlson",
+  "password": "$2b$10$JgXfCwLyajMNWgoltpQnJusce9i937im8qTSsXxd1Xr2qFsaNet0e",
+  "profile_picture": "avatars/33.png",
+  "favorites": [
+   354912,
+   299536,
+   150540,
+   11
+  ],
+  "created_at": {
+   "$date": "2025-09-18T09:33:53.116Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "67f422220000000000000022"
+  },
+  "username": "tasha01",
+  "password": "$2b$10$JgXfCwLyajMNWgoltpQnJusce9i937im8qTSsXxd1Xr2qFsaNet0e",
+  "profile_picture": "avatars/34.png",
+  "favorites": [
+   37165,
+   597,
+   240,
+   496243
+  ],
+  "created_at": {
+   "$date": "2025-04-07T19:06:10.940Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "6761dee20000000000000023"
+  },
+  "username": "kayla51",
+  "password": "$2b$10$JgXfCwLyajMNWgoltpQnJusce9i937im8qTSsXxd1Xr2qFsaNet0e",
+  "profile_picture": null,
+  "favorites": [
+   57158,
+   98,
+   155,
+   263115
+  ],
+  "created_at": {
+   "$date": "2024-12-17T20:28:18.806Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "6883287f0000000000000024"
+  },
+  "username": "ryan70",
+  "password": "$2b$10$JgXfCwLyajMNWgoltpQnJusce9i937im8qTSsXxd1Xr2qFsaNet0e",
+  "profile_picture": "avatars/36.png",
+  "favorites": [
+   680,
+   18785,
+   106646,
+   383498
+  ],
+  "created_at": {
+   "$date": "2025-07-25T06:47:27.537Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "676c801f0000000000000025"
+  },
+  "username": "teresa28",
+  "password": "$2b$10$JgXfCwLyajMNWgoltpQnJusce9i937im8qTSsXxd1Xr2qFsaNet0e",
+  "profile_picture": "avatars/37.png",
+  "favorites": [
+   497,
+   57158,
+   121,
+   12155
+  ],
+  "created_at": {
+   "$date": "2024-12-25T21:58:55.807Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "678f0e0a0000000000000026"
+  },
+  "username": "harrellkenneth",
+  "password": "$2b$10$JgXfCwLyajMNWgoltpQnJusce9i937im8qTSsXxd1Xr2qFsaNet0e",
+  "profile_picture": "avatars/38.png",
+  "favorites": [
+   244786,
+   807,
+   500,
+   77
+  ],
+  "created_at": {
+   "$date": "2025-01-21T03:01:30.787Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "68602c390000000000000027"
+  },
+  "username": "ericfarmer",
+  "password": "$2b$10$JgXfCwLyajMNWgoltpQnJusce9i937im8qTSsXxd1Xr2qFsaNet0e",
+  "profile_picture": "avatars/39.png",
+  "favorites": [
+   1422,
+   185,
+   680,
+   16869
+  ],
+  "created_at": {
+   "$date": "2025-06-28T17:54:01.586Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "673d891c0000000000000028"
+  },
+  "username": "georgetracy",
+  "password": "$2b$10$JgXfCwLyajMNWgoltpQnJusce9i937im8qTSsXxd1Xr2qFsaNet0e",
+  "profile_picture": "avatars/40.png",
+  "favorites": [
+   313369,
+   671,
+   120467,
+   12445
+  ],
+  "created_at": {
+   "$date": "2024-11-20T07:00:44.008Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "68d13c380000000000000029"
+  },
+  "username": "hickmannatasha",
+  "password": "$2b$10$JgXfCwLyajMNWgoltpQnJusce9i937im8qTSsXxd1Xr2qFsaNet0e",
+  "profile_picture": "avatars/41.png",
+  "favorites": [
+   120,
+   38,
+   44214,
+   58
+  ],
+  "created_at": {
+   "$date": "2025-09-22T12:08:24.464Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "682e2faf000000000000002a"
+  },
+  "username": "john39",
+  "password": "$2b$10$JgXfCwLyajMNWgoltpQnJusce9i937im8qTSsXxd1Xr2qFsaNet0e",
+  "profile_picture": null,
+  "favorites": [
+   121,
+   85,
+   274,
+   11
+  ],
+  "created_at": {
+   "$date": "2025-05-21T19:55:27.211Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "677634c3000000000000002b"
+  },
+  "username": "millertodd",
+  "password": "$2b$10$JgXfCwLyajMNWgoltpQnJusce9i937im8qTSsXxd1Xr2qFsaNet0e",
+  "profile_picture": "avatars/43.png",
+  "favorites": [
+   496243,
+   680,
+   49047,
+   98
+  ],
+  "created_at": {
+   "$date": "2025-01-02T06:40:03.072Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "680a36ac000000000000002c"
+  },
+  "username": "spenceamanda",
+  "password": "$2b$10$JgXfCwLyajMNWgoltpQnJusce9i937im8qTSsXxd1Xr2qFsaNet0e",
+  "profile_picture": "avatars/44.png",
+  "favorites": [
+   14160,
+   269149,
+   10681,
+   354912
+  ],
+  "created_at": {
+   "$date": "2025-04-24T13:03:40.751Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "677c0b70000000000000002d"
+  },
+  "username": "davidalvarez",
+  "password": "$2b$10$JgXfCwLyajMNWgoltpQnJusce9i937im8qTSsXxd1Xr2qFsaNet0e",
+  "profile_picture": "avatars/45.png",
+  "favorites": [
+   24428,
+   100402,
+   210577,
+   101299
+  ],
+  "created_at": {
+   "$date": "2025-01-06T16:57:20.991Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "67633e8f000000000000002e"
+  },
+  "username": "josephbrennan",
+  "password": "$2b$10$JgXfCwLyajMNWgoltpQnJusce9i937im8qTSsXxd1Xr2qFsaNet0e",
+  "profile_picture": "avatars/46.png",
+  "favorites": [
+   346364,
+   447332,
+   694,
+   38
+  ],
+  "created_at": {
+   "$date": "2024-12-18T21:28:47.746Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "68894883000000000000002f"
+  },
+  "username": "ibrandt",
+  "password": "$2b$10$JgXfCwLyajMNWgoltpQnJusce9i937im8qTSsXxd1Xr2qFsaNet0e",
+  "profile_picture": "avatars/47.png",
+  "favorites": [
+   299534,
+   99861,
+   299536,
+   546554
+  ],
+  "created_at": {
+   "$date": "2025-07-29T22:17:39.520Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "67b294af0000000000000030"
+  },
+  "username": "jenniferross",
+  "password": "$2b$10$JgXfCwLyajMNWgoltpQnJusce9i937im8qTSsXxd1Xr2qFsaNet0e",
+  "profile_picture": "avatars/48.png",
+  "favorites": [
+   353486,
+   335984,
+   429617,
+   76338
+  ],
+  "created_at": {
+   "$date": "2025-02-17T01:45:19.201Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "6744aad40000000000000031"
+  },
+  "username": "samuel87",
+  "password": "$2b$10$JgXfCwLyajMNWgoltpQnJusce9i937im8qTSsXxd1Xr2qFsaNet0e",
+  "profile_picture": "avatars/49.png",
+  "favorites": [
+   680,
+   157336,
+   607,
+   353486
+  ],
+  "created_at": {
+   "$date": "2024-11-25T16:50:28.803Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "68e946fa0000000000000032"
+  },
+  "username": "wrightcaleb",
+  "password": "$2b$10$JgXfCwLyajMNWgoltpQnJusce9i937im8qTSsXxd1Xr2qFsaNet0e",
+  "profile_picture": "avatars/50.png",
+  "favorites": [
+   49051,
+   129,
+   259316,
+   85
+  ],
+  "created_at": {
+   "$date": "2025-10-10T17:48:42.147Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "681954620000000000000033"
+  },
+  "username": "chapmanjerry",
+  "password": "$2b$10$JgXfCwLyajMNWgoltpQnJusce9i937im8qTSsXxd1Xr2qFsaNet0e",
+  "profile_picture": null,
+  "favorites": [
+   238,
+   24,
+   278,
+   155
+  ],
+  "created_at": {
+   "$date": "2025-05-06T00:14:26.250Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "67cc18240000000000000034"
+  },
+  "username": "adrianzimmerman",
+  "password": "$2b$10$JgXfCwLyajMNWgoltpQnJusce9i937im8qTSsXxd1Xr2qFsaNet0e",
+  "profile_picture": "avatars/52.png",
+  "favorites": [
+   10193,
+   20352,
+   324552,
+   862
+  ],
+  "created_at": {
+   "$date": "2025-03-08T10:12:52.379Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "67fccab70000000000000035"
+  },
+  "username": "perezrebecca",
+  "password": "$2b$10$JgXfCwLyajMNWgoltpQnJusce9i937im8qTSsXxd1Xr2qFsaNet0e",
+  "profile_picture": "avatars/53.png",
+  "favorites": [
+   680,
+   155,
+   324552,
+   1422
+  ],
+  "created_at": {
+   "$date": "2025-04-14T08:43:35.597Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "684236ae0000000000000036"
+  },
+  "username": "chad34",
+  "password": "$2b$10$JgXfCwLyajMNWgoltpQnJusce9i937im8qTSsXxd1Xr2qFsaNet0e",
+  "profile_picture": "avatars/54.png",
+  "favorites": [
+   278,
+   244786,
+   637,
+   640
+  ],
+  "created_at": {
+   "$date": "2025-06-06T00:30:38.560Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "67b92f770000000000000037"
+  },
+  "username": "ilewis",
+  "password": "$2b$10$JgXfCwLyajMNWgoltpQnJusce9i937im8qTSsXxd1Xr2qFsaNet0e",
+  "profile_picture": "avatars/55.png",
+  "favorites": [
+   293660,
+   16869,
+   284053,
+   299536
+  ],
+  "created_at": {
+   "$date": "2025-02-22T01:59:19.944Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "6830adf80000000000000038"
+  },
+  "username": "esanchez",
+  "password": "$2b$10$JgXfCwLyajMNWgoltpQnJusce9i937im8qTSsXxd1Xr2qFsaNet0e",
+  "profile_picture": null,
+  "favorites": [
+   120,
+   671,
+   14160,
+   122917
+  ],
+  "created_at": {
+   "$date": "2025-05-23T17:18:48.925Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "67e509300000000000000039"
+  },
+  "username": "glee",
+  "password": "$2b$10$JgXfCwLyajMNWgoltpQnJusce9i937im8qTSsXxd1Xr2qFsaNet0e",
+  "profile_picture": "avatars/57.png",
+  "favorites": [
+   150540,
+   118340,
+   9806,
+   129
+  ],
+  "created_at": {
+   "$date": "2025-03-27T08:15:44.113Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "68a14cc5000000000000003a"
+  },
+  "username": "agomez",
+  "password": "$2b$10$JgXfCwLyajMNWgoltpQnJusce9i937im8qTSsXxd1Xr2qFsaNet0e",
+  "profile_picture": "avatars/58.png",
+  "favorites": [
+   424,
+   16869,
+   857,
+   269149
+  ],
+  "created_at": {
+   "$date": "2025-08-17T03:30:13.597Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "6859253c000000000000003b"
+  },
+  "username": "dshields",
+  "password": "$2b$10$JgXfCwLyajMNWgoltpQnJusce9i937im8qTSsXxd1Xr2qFsaNet0e",
+  "profile_picture": "avatars/59.png",
+  "favorites": [
+   238,
+   807,
+   393,
+   49026
+  ],
+  "created_at": {
+   "$date": "2025-06-23T09:58:20.836Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "67d5e4ac000000000000003c"
+  },
+  "username": "brownjessica",
+  "password": "$2b$10$JgXfCwLyajMNWgoltpQnJusce9i937im8qTSsXxd1Xr2qFsaNet0e",
+  "profile_picture": "avatars/60.png",
+  "favorites": [
+   324857,
+   862,
+   12444,
+   674
+  ],
+  "created_at": {
+   "$date": "2025-03-15T20:35:56.152Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "676e76e0000000000000003d"
+  },
+  "username": "wrightjames",
+  "password": "$2b$10$JgXfCwLyajMNWgoltpQnJusce9i937im8qTSsXxd1Xr2qFsaNet0e",
+  "profile_picture": "avatars/61.png",
+  "favorites": [
+   120467,
+   207703,
+   466272,
+   13
+  ],
+  "created_at": {
+   "$date": "2024-12-27T09:44:00.579Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "68bbed57000000000000003e"
+  },
+  "username": "ltaylor",
+  "password": "$2b$10$JgXfCwLyajMNWgoltpQnJusce9i937im8qTSsXxd1Xr2qFsaNet0e",
+  "profile_picture": "avatars/62.png",
+  "favorites": [
+   496243,
+   10681,
+   425,
+   106646
+  ],
+  "created_at": {
+   "$date": "2025-09-06T08:14:15.208Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "68a5b5b1000000000000003f"
+  },
+  "username": "steven17",
+  "password": "$2b$10$JgXfCwLyajMNWgoltpQnJusce9i937im8qTSsXxd1Xr2qFsaNet0e",
+  "profile_picture": "avatars/63.png",
+  "favorites": [
+   76600,
+   240,
+   38,
+   299537
+  ],
+  "created_at": {
+   "$date": "2025-08-20T11:46:57.275Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "67609b560000000000000040"
+  },
+  "username": "williamsyvette",
+  "password": "$2b$10$JgXfCwLyajMNWgoltpQnJusce9i937im8qTSsXxd1Xr2qFsaNet0e",
+  "profile_picture": "avatars/64.png",
+  "favorites": [
+   634649,
+   354912,
+   284052,
+   87827
+  ],
+  "created_at": {
+   "$date": "2024-12-16T21:27:50.442Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "6869be420000000000000041"
+  },
+  "username": "novaksara",
+  "password": "$2b$10$JgXfCwLyajMNWgoltpQnJusce9i937im8qTSsXxd1Xr2qFsaNet0e",
+  "profile_picture": "avatars/65.png",
+  "favorites": [
+   105,
+   9806,
+   121,
+   284054
+  ],
+  "created_at": {
+   "$date": "2025-07-06T00:07:30.272Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "67be0aa80000000000000042"
+  },
+  "username": "gabrieltucker",
+  "password": "$2b$10$JgXfCwLyajMNWgoltpQnJusce9i937im8qTSsXxd1Xr2qFsaNet0e",
+  "profile_picture": "avatars/66.png",
+  "favorites": [
+   109445,
+   177572,
+   259316,
+   12
+  ],
+  "created_at": {
+   "$date": "2025-02-25T18:23:36.409Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "676c2aae0000000000000043"
+  },
+  "username": "michellebarrera",
+  "password": "$2b$10$JgXfCwLyajMNWgoltpQnJusce9i937im8qTSsXxd1Xr2qFsaNet0e",
+  "profile_picture": null,
+  "favorites": [
+   671,
+   121,
+   62177,
+   19995
+  ],
+  "created_at": {
+   "$date": "2024-12-25T15:54:22.666Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "67f6deae0000000000000044"
+  },
+  "username": "nicholasgalloway",
+  "password": "$2b$10$JgXfCwLyajMNWgoltpQnJusce9i937im8qTSsXxd1Xr2qFsaNet0e",
+  "profile_picture": "avatars/68.png",
+  "favorites": [
+   14160,
+   299534,
+   118340,
+   120
+  ],
+  "created_at": {
+   "$date": "2025-04-09T20:55:10.709Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "685b652a0000000000000045"
+  },
+  "username": "sara74",
+  "password": "$2b$10$JgXfCwLyajMNWgoltpQnJusce9i937im8qTSsXxd1Xr2qFsaNet0e",
+  "profile_picture": null,
+  "favorites": [
+   10681,
+   129,
+   14160,
+   177572
+  ],
+  "created_at": {
+   "$date": "2025-06-25T02:55:38.176Z"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "68a2b8550000000000000046"
+  },
+  "username": "uhorton",
+  "password": "$2b$10$JgXfCwLyajMNWgoltpQnJusce9i937im8qTSsXxd1Xr2qFsaNet0e",
+  "profile_picture": "avatars/70.png",
+  "favorites": [
+   127585,
+   607,
+   263115,
+   1726
+  ],
+  "created_at": {
+   "$date": "2025-08-18T05:21:25.480Z"
+  }
+ }
+]
