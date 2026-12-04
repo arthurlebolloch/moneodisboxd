@@ -170,7 +170,7 @@ def convert_tmdb():
             "themes": [k["name"] for k in f["keywords"]["keywords"] if k["name"] in good_kw][:THEMES_PER_FILM],
             "studios": [c["name"] for c in f.get("production_companies", [])],
             "countries": [c["name"] for c in f.get("production_countries", [])],
-            "languages": {"primary": primary, "spoken": list(spoken.values())},
+            "languages": {"primary": primary, "spoken": list(spoken.values()) or [primary]},
             "releases": releases,
         })
         # kept only to generate the activity, removed before saving
@@ -237,7 +237,7 @@ def generate(films, extra):
         while len(watched) < n:
             pool = liked_pool if liked_pool and rng.random() < 0.7 else list(by_id)
             watched.add(rng.choices(pool, [weight[x] for x in pool])[0])
-        plan = [(fid, between(u["created_at"], week_start)) for fid in sorted(watched)]
+        plan = [(fid, between(u["created_at"] + timedelta(days=1), week_start)) for fid in sorted(watched)]
         plan += [(fid, between(when, week_start)) for fid, when in rng.sample(plan, max(1, n // 12))]  # rewatches
         plan += [(rng.choice(hot), between(week_start, AS_OF)) for _ in range(rng.randint(0, 3))]   # this week
         for fid, watched_at in plan:
@@ -288,7 +288,7 @@ def generate(films, extra):
             for _ in range(rng.randint(1, 4)):
                 author = rng.choice([u["_id"] for u in users if u["_id"] != e["user_id"]])
                 e["comments"].append({"user_id": author, "text": rng.choice(COMMENTS),
-                                      "date": between(e["created_at"], AS_OF)})
+                                      "date": between(max(e["created_at"], created_of[author]), AS_OF)})
             e["comments"].sort(key=lambda c: c["date"])
 
     # ---- likes
@@ -299,7 +299,7 @@ def generate(films, extra):
         if key in liked:
             return
         liked.add(key)
-        when = between(after, AS_OF)
+        when = between(max(after, created_of[uid]), AS_OF)
         likes.append({"_id": oid(when), "user_id": uid, "target_type": target_type,
                       "target_id": target_id, "created_at": when})
 
@@ -339,12 +339,17 @@ def check(films, people, users, entries, likes, follows):
         assert e["user_id"] in user_ids and e["film_id"] in film_ids
         assert e["rating"] is None or (0.5 <= e["rating"] <= 5 and e["rating"] * 2 == int(e["rating"] * 2))
         assert e["watched_at"] <= e["created_at"] <= AS_OF
+        for c in e["comments"]:
+            assert c["user_id"] in user_ids and e["created_at"] <= c["date"]
+    created = {u["_id"]: u["created_at"] for u in users}
     keys = [(l["user_id"], l["target_type"], l["target_id"]) for l in likes]
     assert len(keys) == len(set(keys)), "a user likes the same thing twice"
     for l in likes:
+        assert l["user_id"] in user_ids and l["created_at"] >= created[l["user_id"]]
         assert l["target_id"] in (film_ids if l["target_type"] == "film" else review_ids)
     pairs = [(f["follower_id"], f["followed_id"]) for f in follows]
     assert len(pairs) == len(set(pairs)) and all(a != b for a, b in pairs)
+    assert all(a in user_ids and b in user_ids for a, b in pairs)
 
 
 def save(name, docs):

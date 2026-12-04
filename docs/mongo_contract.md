@@ -25,6 +25,7 @@ MongoDB is the **source of truth**. The Redis and Neo4j build scripts read from 
 ## Conventions
 
 - Dates are BSON `Date` in UTC (Python `datetime` with tz UTC).
+- **Always sort by `created_at`, never by `_id`**: the dates are shifted at load time but the timestamps inside ObjectIds are not.
 - Optional fields are **always present and set to `null`** when empty (never missing), so `doc["rating"]` never raises a KeyError.
 - Images are files in the `media/` folder (not committed). The fields store paths relative to it: `posters/<film_id>.jpg`, `people/<person_id>.jpg`, `avatars/<n>.png`, or `null` when there is no image.
 - **"Latest" means highest `created_at`** everywhere (Neo4j RATED, Redis rating_sum/count, API).
@@ -60,7 +61,7 @@ MongoDB is the **source of truth**. The Redis and Neo4j build scripts read from 
 
 ### users
 ```js
-{ _id: ObjectId, username: "cinephile42", password: "$2b$12$...", profile_picture: "avatars/3.png" | null,
+{ _id: ObjectId, username: "cinephile42", password: "$2b$10$...", profile_picture: "avatars/3.png" | null,
   favorites: [603, 27205],   // film _ids, max 4
   created_at: ISODate }
 ```
@@ -150,16 +151,25 @@ Generated with a fixed random seed (42): running the script again gives exactly 
 | this week | 0 to 3 diary entries per user and 80 film likes in the last 7 days, on 15 "hot" films, so trending has clear leaders |
 | comments | 30% of reviews get 1 to 4 comments |
 | favorites | the 4 best rated films of the user (rating >= 3.5) |
-| follows | 3 to 10 per user: 60% same taste, 25% one of the 8 "influencers" (followed by many), 15% random. Never yourself, never twice |
-| likes | films the user rated >= 4 (1 in 2), and 10 to 35 reviews per user, some reviews much more liked than others (popular reviews) |
+| follows | up to 10 per user: 60% same taste, 25% one of the 8 "influencers" (followed by many), 15% random. Never yourself, never twice |
+| likes | films the user rated >= 4 (1 in 2), and up to 35 reviews per user, some reviews much more liked than others (popular reviews) |
 
-Before saving, the script checks the rules of the doc (max 4 favorites, ratings 0.5 to 5 in 0.5 steps, unique likes and follows, no unknown ids) and stops if one is broken.
+Before saving, the script checks the rules of the doc (max 4 favorites, ratings 0.5 to 5 in 0.5 steps, unique likes and follows, no unknown ids, no like or comment before the account or review exists) and stops if one is broken.
 
 ### Dates are shifted at load time
 
-The data is generated "as of" the date in `data/meta.json` (`as_of`). When `mongo_builder.py` loads it, **every activity date** (`users.created_at`, `watched_at`, `created_at`, `comments[].date`, `likes.created_at`, `follows.created_at`) is moved forward by `now - as_of`, so the latest activity is always "today" and the trending of the week is never empty, whatever day we load. Release dates and birth dates are not moved.
+The data is generated "as of" the date in `data/meta.json` (`as_of`). When `mongo_builder.py` loads it, **every activity date** (`users.created_at`, `watched_at`, `created_at`, `comments[].date`, `likes.created_at`, `follows.created_at`) is moved forward by the number of whole days between `as_of` and now (never backwards), so the latest activity is always within the last day and the trending of the week is never empty, whatever day we load. Release dates and birth dates are not moved.
 
 **For the Redis rebuild:** "this week" activity is the last 7 days before now, which may start in the previous calendar week. Counting the last 7 days into the current week's `trending:films:{week}` key keeps trending full on a Monday.
+
+### Running the scripts
+
+On your own computer (not in the Docker builder, which does not have these libraries), from the repo root:
+```bash
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r mongo_scripts/requirements.txt
+python mongo_scripts/download_images.py
+```
 
 ### Images: `download_images.py`
 

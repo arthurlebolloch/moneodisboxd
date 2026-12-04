@@ -33,7 +33,7 @@ def date_shift():
     """Whole number of days between the generation date and today, so that the latest
     activity is 'today' (whole days keep watched_at at midnight)."""
     as_of = datetime.fromisoformat(json.loads((DATA / "meta.json").read_text())["as_of"])
-    return timedelta(days=(datetime.now(timezone.utc) - as_of).days)
+    return timedelta(days=max(0, (datetime.now(timezone.utc) - as_of).days))
 
 
 def shift(name, docs, delta):
