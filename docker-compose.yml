@@ -63,7 +63,27 @@ services:
         condition: service_healthy
       redis:
         condition: service_healthy
-
+  api:
+    build:
+      context: .
+      dockerfile: api/Dockerfile
+    command: uvicorn api.main:app --host 0.0.0.0 --port 8000 --reload
+    env_file: .env
+    environment:
+      MONGO_HOST: mongo
+      NEO4J_HOST: neo4j
+      REDIS_HOST: redis
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app
+    depends_on:
+      mongo:
+        condition: service_healthy
+      neo4j:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
 volumes:
   mongo_data:
   neo4j_data:

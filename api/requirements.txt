@@ -1,0 +1,8 @@
+fastapi
+uvicorn[standard]
+pymongo
+neo4j
+redis
+bcrypt
+PyJWT
+python-multipart
