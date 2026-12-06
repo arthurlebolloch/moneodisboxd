@@ -2,7 +2,7 @@
 
 FastAPI. One file per page/topic in `routers/`, each endpoint of the project doc is already there
 (23 endpoints) with the databases it uses in its docstring. For now they answer `501 Not implemented yet`,
-except `POST /auth/login` which works.
+except `POST /auth/login`, `POST /users` and the two `/likes` routes which work.
 
 ## Run
 
@@ -58,7 +58,8 @@ The repo is mounted in the container (`.:/app`), so a change in a file is taken 
 - Work only in your own router files. `main.py`, `db.py`, `security.py` and `schemas.py` are shared: tell the others before changing them.
 - Use the `neo4j_*` and `redis_live` functions of `builders/` instead of rewriting the queries, and keep the key names of the doc.
 - Open connections only from `api/db.py`.
-- Ids are strings in the API. Check the real type of the ids in `data/*.json` and convert when you query MongoDB.
+- Ids are strings in the API (see `docs/mongo_contract.md`). Film and person ids are ints in MongoDB: convert them. User, diary entry, like and follow ids are ObjectIds: `ObjectId(...)`. In Neo4j and Redis the ObjectIds are `str(oid)`.
+- Order: write MongoDB first, then call the Neo4j and Redis functions with `best_effort(...)` (`api/common.py`). If one fails it is logged and the route still answers, and `build.py --mode rebuild` repairs the databases. See `routers/likes.py` for an example.
 - Every route needs a logged user except login and account creation. The id of the logged user is `user_id = Depends(current_user)`.
 - Errors: `raise HTTPException(status_code=..., detail="...")`.
 - Passwords are hashed with bcrypt (`security.py`), never stored or logged in clear text.

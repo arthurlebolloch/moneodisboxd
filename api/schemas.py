@@ -19,9 +19,10 @@ class LoginIn(BaseModel):
 
 
 class UserCreate(BaseModel):
-    username: str = Field(min_length=3, max_length=30)
+    username: str = Field(pattern=r"^[A-Za-z0-9_.-]{3,30}$")
     password: str = Field(min_length=6, max_length=72)
-    profile_picture: Optional[str] = None  # TODO: real upload (multipart) later
+    # one of the avatars of media/avatars for now, a real upload can come later
+    profile_picture: Optional[str] = Field(default=None, pattern=r"^avatars/[\w.-]+\.(png|jpg|jpeg)$")
 
 
 class DiaryEntryIn(BaseModel):
