@@ -48,10 +48,10 @@ The repo is mounted in the container (`.:/app`), so a change in a file is taken 
 
 | File | Endpoints | Suggested |
 |---|---|---|
-| `routers/auth.py`, `routers/likes.py`, shared files | login, create account, likes | Kazeyami4 |
+| `routers/auth.py`, `routers/likes.py`, shared files | login, create account, likes | Nassir |
 | `routers/films.py`, `routers/users.py` | films, people, trending, profiles, diary, followers | Arthur |
-| `routers/recommendations.py`, `routers/social.py` | recommendations, follows, favorites | saric7 |
-| `routers/diary.py` | diary entries, comments, popular and recent reviews | soso._ |
+| `routers/recommendations.py`, `routers/social.py` | recommendations, follows, favorites | Sara |
+| `routers/diary.py` | diary entries, comments, popular and recent reviews | Sofiane |
 
 ## Rules
 
