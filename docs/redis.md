@@ -32,16 +32,3 @@ IDs: films and people stay int, ObjectIds are `str(oid)` (see `mongo_contract.md
 | GET /people/{id} | `get_person` |
 
 Rule: write MongoDB first, then Redis. Cache = Redis first, on a miss read MongoDB and save with a TTL.
-
-## Test
-```bash
-docker compose run --rm builder python build.py --mode rebuild
-docker compose run --rm builder python test_redis.py
-```
-Manual look:
-```bash
-docker compose exec redis redis-cli -a <REDIS_PASSWORD>
-KEYS trending:*
-ZREVRANGE trending:films:<week> 0 9 WITHSCORES
-HGETALL film:<id>:stats
-```
