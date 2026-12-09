@@ -61,6 +61,10 @@ def build(db, r):
             if recent:
                 trend[fid] += 1
 
+    # likes on something that is no longer a review (deleted entry, removed text) are ignored
+    valid = {rid for revs in reviews_by_film.values() for rid, _ in revs}
+    review_likes = Counter({k: v for k, v in review_likes.items() if k in valid})
+
     p = r.pipeline()
     for fid in set(sums) | set(film_likes):
         p.hset(K.film_stats(fid), mapping={"rating_sum": sums[fid], "rating_count": counts[fid],

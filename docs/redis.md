@@ -23,8 +23,8 @@ IDs: films and people stay int, ObjectIds are `str(oid)` (see `mongo_contract.md
 | POST /likes (film / review) | `like_film(r, film_id)` / `like_review(r, film_id, review_id)` |
 | DELETE /likes | `unlike_film` / `unlike_review` |
 | POST /diary-entries | `rating_changed(r, film_id, None, rating, new_entry=True)` if rated, `add_review(r, film_id, review_id, created_at)` if reviewed |
-| PUT /diary-entries/{id} | `rating_changed(r, film_id, old, new)`, `invalidate_review(r, review_id)`, `remove_review` if the text was removed |
-| DELETE /diary-entries/{id} | `rating_changed(r, film_id, old, None)`, `remove_review` |
+| PUT /diary-entries/{id} | `rating_changed(r, film_id, old, new)`, `invalidate_review(r, review_id)`, `delete_review_likes(...)` if the text was removed |
+| DELETE /diary-entries/{id} | `rating_changed(r, film_id, old, None)`, `delete_review_likes(r, db, film_id, review_id)` (deletes the review's likes in MongoDB + cleans Redis) |
 | POST .../comments | `push_comment(r, db, review_id, comment)` (after the MongoDB write) |
 | GET /films/trending | `get_trending_cards(r, db, n)` |
 | GET /films/{id} | `get_film`, `get_stats` (average = sum / count, computed on read) |
@@ -32,5 +32,3 @@ IDs: films and people stay int, ObjectIds are `str(oid)` (see `mongo_contract.md
 | GET /people/{id} | `get_person` |
 
 Rule: write MongoDB first, then Redis. Cache = Redis first, on a miss read MongoDB and save with a TTL.
-
-
