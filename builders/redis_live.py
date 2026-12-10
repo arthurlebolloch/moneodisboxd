@@ -102,6 +102,16 @@ def remove_review(r, film_id, review_id, delete_cache=True):
     p.execute()
 
 
+def delete_review_likes(r, db, film_id, review_id):
+    """A review is deleted (or its text removed): delete its likes in MongoDB first,
+    then clean Redis (counter, rankings, cached copies). Returns the number of likes deleted.
+    The API calls this single function from DELETE /diary-entries/{id} and from
+    PUT /diary-entries/{id} when the review text is removed."""
+    res = db.likes.delete_many({"target_type": "review", "target_id": {"$in": _ids(review_id)}})
+    remove_review(r, film_id, review_id)
+    return res.deleted_count
+
+
 def invalidate_review(r, review_id):
     """After an edit: MongoDB updated first, then drop the cached copy."""
     r.delete(K.review_doc(review_id))
