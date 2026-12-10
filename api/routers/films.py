@@ -44,9 +44,9 @@ def list_films(search: Optional[str] = None, genre: Optional[str] = None, theme:
     Databases: MongoDB films."""
     query = {}
     if genre:
-        query["genres"] = genre
+        query["genres"] = {"$regex": f"^{genre}$", "$options": "i"}
     if theme:
-        query["themes"] = theme
+        query["themes"] = {"$regex": f"^{theme}$", "$options": "i"}
 
     if search and search.strip():
         # text index first (whole words, ranked by relevance)
