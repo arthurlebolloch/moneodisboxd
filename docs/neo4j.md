@@ -176,7 +176,7 @@ Favorite synchronization replaces the existing FAVORITE relationships with the c
 
 Incremental updates allow the graph to reflect supported user actions without requiring a complete rebuild.
 
-The functions are ready for future API integration. Automatic cross-database synchronization and failure recovery are not implemented.
+The recommendation, follow, unfollow and favorite synchronization functions are integrated with the API. Automatic cross-database synchronization and failure recovery are not implemented.
 
 ## Testing
 
@@ -200,14 +200,47 @@ The final graph rebuild produced 3,737 nodes and 10,444 relationships and comple
 
 All basic functional tests passed.
 
+## API Integration
+
+The Neo4j functionality is integrated with FastAPI through
+`api/routers/recommendations.py` and `api/routers/social.py`.
+
+| Method | Endpoint | Databases |
+|---|---|---|
+| GET | /users/{user_id}/recommended-films | Neo4j, Redis, MongoDB |
+| GET | /users/{user_id}/recommended-users | Neo4j, MongoDB |
+| POST | /follows | MongoDB, Neo4j |
+| DELETE | /follows/{followed_id} | MongoDB, Neo4j |
+| PUT | /users/{user_id}/favorites | MongoDB, Neo4j |
+
+### API Testing
+
+All five endpoints passed local functional testing using
+Docker Compose and Swagger UI.
+
+Verified:
+
+- Film and user recommendations.
+- Recommendation limit parameter.
+- Follow and unfollow operations.
+- Immediate changes in user recommendations after following
+  and unfollowing a user.
+- Favorite synchronization between MongoDB and Neo4j.
+- Authentication and authorization.
+- Invalid user ID handling.
+- Prevention of duplicate follows.
+- Prevention of self-following.
+- Prevention of duplicate favorite films.
+- Prevention of unauthorized favorite updates.
+- Handling of nonexistent follow relationships.
+
+Original test data was restored after testing.
+
 ## Future Integration
 
-The Neo4j graph builder, user and film recommendation algorithms, and live synchronization functions are implemented and have passed basic local functional tests.
+Remaining work:
 
-The next development phase will focus on:
-
-- Integrating recommendation functions with API endpoints.
-- Connecting live synchronization functions to MongoDB user actions.
-- Integration testing across MongoDB, Redis and Neo4j.
+- Integration testing with the other API routers.
+- Additional Redis cache-miss testing.
 - Additional edge-case testing.
 - Cross-database failure handling.
