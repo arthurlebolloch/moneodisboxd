@@ -51,6 +51,25 @@ Note on build modes:
 * initial: Loads MongoDB, then builds Neo4j, then Redis. It stops if MongoDB already has films (add `--force` to load anyway).
 * rebuild: MongoDB is not touched. Neo4j and Redis are emptied and rebuilt from it. It stops if MongoDB is empty.
 
+### Download Images (Optional)
+
+The actual image files are not included in the GitHub
+repository. To download posters, photos and avatars,
+run the following commands from the repository root
+after initializing the dataset:
+
+    python -m pip install requests pymongo pillow
+    python mongo_scripts/download_images.py
+
+On Windows, if the `python` command is unavailable,
+use:
+
+    py -m pip install requests pymongo pillow
+    py mongo_scripts/download_images.py
+
+This step is optional. The application remains
+functional without images, using fallback placeholders.
+
 ### 5. Access the API (Swagger UI)
 Once the containers are running, the interactive API documentation is available at:
 http://localhost:8000/docs
@@ -76,6 +95,12 @@ Live Server is only a small local web server: any other one works the same way, 
 * **No server at all**: open `frontend/index.html` directly in the browser (double-click it). This works in Chrome; a web server is still the recommended way, as some browsers restrict pages opened from files.
 
 Pages: `login.html` (log in / create an account), `index.html` (home: trending films, recommendations, search), `film.html?id=...`, `person.html?id=...` and `profile.html?id=...` (your own profile when there is no id).
+
+---
+
+## Practical Tutorial
+
+Follow our [Practical Tutorial](docs/tutorial.md) to explore the application through hands-on activities and discover how MongoDB, Redis and Neo4j work together.
 
 ---
 
