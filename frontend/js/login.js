@@ -24,7 +24,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 window.location.href = 'index.html'; 
 
             } catch (error) {
-                errorMsg.textContent = "Wrong username or password";
+                errorMsg.textContent = error.message || "Wrong username or password";
             }
         });
     }
@@ -64,7 +64,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 window.location.href = 'index.html'; 
 
             } catch (error) {
-                errorMsg.textContent = error.message || "Username already taken";
+                errorMsg.textContent = error.message;
             }
         });
     }
