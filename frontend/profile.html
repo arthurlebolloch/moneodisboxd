@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Profile - MONEODISBOXD</title>
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <img src="img/moneodisboxd-logo-512.png" alt="MONEODISBOXD logo">
+      <span>MONEODISBOXD</span>
+    </a>
+    <nav class="site-nav">
+      <a href="index.html">Home</a>
+      <!-- DYNAMIC: link to the logged user's profile (profile.html?id={user_id}) -->
+      <a href="profile.html" id="nav-profile" class="active">Profile</a>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <!-- DYNAMIC: user details, GET /users/{id} (api/routers/users.py), user id read from profile.html?id=...
+         (no id: the logged user's own profile) -->
+    <section class="page-header" id="profile-header">
+      <!-- DYNAMIC: profile picture -->
+      <img class="avatar avatar-large" id="profile-picture" src="../media/avatars/1.png" alt="johnsonjoshua"> <!-- placeholder for later -->
+
+      <div class="page-header-info">
+        <!-- DYNAMIC: username -->
+        <h1 id="profile-username">johnsonjoshua</h1>
+
+        <div class="profile-counts">
+          <!-- DYNAMIC: number of followers (followers_count) -->
+          <a href="#followers"><strong id="followers-count">3</strong> followers</a>
+          <!-- DYNAMIC: number of users followed (following_count) -->
+          <a href="#following"><strong id="following-count">2</strong> following</a>
+        </div>
+
+        <!-- DYNAMIC: follow / unfollow, only on another user's profile (hidden when is_me)
+             POST /follows or DELETE /follows/{followed_id} (api/routers/social.py)
+             text switches between "Follow" and "Unfollow" (followed_by_me) -->
+        <button type="button" class="btn btn-green" id="profile-follow-btn" data-user-id="68f4fd4b0000000000000001">Follow</button>
+      </div>
+    </section>
+
+    <!-- 4 favorite films -->
+    <section id="favorites">
+      <h2>Favorite films</h2>
+      <!-- DYNAMIC: list of the 4 favorite films (favorites[] of GET /users/{id}) -->
+      <ul class="poster-row" id="favorites-list">
+        <li class="poster-card">
+          <a href="film.html?id=299534">
+            <img src="../media/posters/299534.jpg" alt="Avengers: Endgame"> <!-- placeholder for later -->
+          </a>
+        </li>
+        <li class="poster-card">
+          <a href="film.html?id=10138">
+            <img src="../media/posters/10138.jpg" alt="Iron Man 2"> <!-- placeholder for later -->
+          </a>
+        </li>
+        <li class="poster-card">
+          <a href="film.html?id=122">
+            <img src="../media/posters/122.jpg" alt="The Lord of the Rings: The Return of the King"> <!-- placeholder for later -->
+          </a>
+        </li>
+        <li class="poster-card">
+          <a href="film.html?id=58">
+            <img src="../media/posters/58.jpg" alt="Pirates of the Caribbean: Dead Man's Chest"> <!-- placeholder for later -->
+          </a>
+        </li>
+      </ul>
+
+      <!-- DYNAMIC: choose the 4 favorite films, only on your own profile (shown when is_me)
+           film ids found with GET /films?search={title} (api/routers/films.py),
+           then saved with PUT /users/{id}/favorites (api/routers/social.py) -->
+      <form id="favorites-form" class="favorites-form form-box">
+        <label>Choose your 4 favorite films</label>
+        <div class="form-inline form-row">
+          <input type="search" class="favorite-input" name="favorite_1" placeholder="Film 1" value="Avengers: Endgame">
+          <input type="search" class="favorite-input" name="favorite_2" placeholder="Film 2" value="Iron Man 2">
+          <input type="search" class="favorite-input" name="favorite_3" placeholder="Film 3" value="The Lord of the Rings: The Return of the King">
+          <input type="search" class="favorite-input" name="favorite_4" placeholder="Film 4" value="Pirates of the Caribbean: Dead Man's Chest">
+        </div>
+        <!-- DYNAMIC: error message, empty by default -->
+        <p id="favorites-error" class="error-message"></p>
+        <button type="submit" class="btn btn-green">Save favorites</button>
+      </form>
+    </section>
+
+    <!-- Diary: date watched, film, rating, review -->
+    <section id="diary">
+      <h2>Diary</h2>
+      <!-- DYNAMIC: list of diary entries, GET /users/{id}/diary (api/routers/users.py) -->
+      <div id="diary-list">
+
+        <!-- DYNAMIC: one diary entry (repeat .diary-entry for each entry) -->
+        <article class="diary-entry" data-entry-id="6900000000000000000000b1">
+          <!-- DYNAMIC: date of watching (watched_at) -->
+          <div class="diary-date">12 Dec 2026</div>
+          <a class="poster-small" href="film.html?id=157336">
+            <img src="../media/posters/157336.jpg" alt="Interstellar"> <!-- placeholder for later -->
+          </a>
+          <div class="diary-body">
+            <h3><a href="film.html?id=157336">Interstellar</a> <span class="year">2014</span></h3>
+            <!-- DYNAMIC: rating (optional) -->
+            <p class="stars">★★★★½</p>
+            <!-- DYNAMIC: review text (optional) -->
+            <p class="review-text">"Love is the one thing we're capable of perceiving that transcends time and space."</p>
+
+            <!-- DYNAMIC: edit form of this entry, only on your own profile, hidden until "Edit" is clicked
+                 PUT /diary-entries/{id} (api/routers/diary.py) -->
+            <form class="edit-form form-box" hidden>
+              <div class="form-row">
+                <label>Rating (optional)</label>
+                <select name="rating">
+                  <option value="">No rating</option>
+                  <option value="0.5">½</option>
+                  <option value="1">★</option>
+                  <option value="1.5">★½</option>
+                  <option value="2">★★</option>
+                  <option value="2.5">★★½</option>
+                  <option value="3">★★★</option>
+                  <option value="3.5">★★★½</option>
+                  <option value="4">★★★★</option>
+                  <option value="4.5" selected>★★★★½</option>
+                  <option value="5">★★★★★</option>
+                </select>
+              </div>
+              <div class="form-row">
+                <label>Review (optional)</label>
+                <textarea name="review_text">"Love is the one thing we're capable of perceiving that transcends time and space."</textarea>
+              </div>
+              <button type="submit" class="btn btn-green btn-small">Save</button>
+            </form>
+          </div>
+          <!-- DYNAMIC: edit / delete buttons, only on your own profile
+               Delete: DELETE /diary-entries/{id} (api/routers/diary.py) -->
+          <div class="diary-actions">
+            <button type="button" class="btn btn-blue btn-small diary-edit-btn">Edit</button>
+            <button type="button" class="btn btn-orange btn-small diary-delete-btn">Delete</button>
+          </div>
+        </article>
+
+        <!-- DYNAMIC: one diary entry (repeat .diary-entry for each entry) -->
+        <article class="diary-entry" data-entry-id="6900000000000000000000b2">
+          <!-- DYNAMIC: date of watching (watched_at) -->
+          <div class="diary-date">3 Dec 2026</div>
+          <a class="poster-small" href="film.html?id=603">
+            <img src="../media/posters/603.jpg" alt="The Matrix"> <!-- placeholder for later -->
+          </a>
+          <div class="diary-body">
+            <h3><a href="film.html?id=603">The Matrix</a> <span class="year">1999</span></h3>
+            <!-- DYNAMIC: rating (optional) -->
+            <p class="stars">★★★★★</p>
+            <!-- DYNAMIC: review text (optional, none for this entry) -->
+
+            <!-- DYNAMIC: edit form of this entry, only on your own profile, hidden until "Edit" is clicked
+                 PUT /diary-entries/{id} (api/routers/diary.py) -->
+            <form class="edit-form form-box" hidden>
+              <div class="form-row">
+                <label>Rating (optional)</label>
+                <select name="rating">
+                  <option value="">No rating</option>
+                  <option value="0.5">½</option>
+                  <option value="1">★</option>
+                  <option value="1.5">★½</option>
+                  <option value="2">★★</option>
+                  <option value="2.5">★★½</option>
+                  <option value="3">★★★</option>
+                  <option value="3.5">★★★½</option>
+                  <option value="4">★★★★</option>
+                  <option value="4.5">★★★★½</option>
+                  <option value="5" selected>★★★★★</option>
+                </select>
+              </div>
+              <div class="form-row">
+                <label>Review (optional)</label>
+                <textarea name="review_text"></textarea>
+              </div>
+              <button type="submit" class="btn btn-green btn-small">Save</button>
+            </form>
+          </div>
+          <!-- DYNAMIC: edit / delete buttons, only on your own profile
+               Delete: DELETE /diary-entries/{id} (api/routers/diary.py) -->
+          <div class="diary-actions">
+            <button type="button" class="btn btn-blue btn-small diary-edit-btn">Edit</button>
+            <button type="button" class="btn btn-orange btn-small diary-delete-btn">Delete</button>
+          </div>
+        </article>
+
+        <!-- DYNAMIC: one diary entry (repeat .diary-entry for each entry) -->
+        <article class="diary-entry" data-entry-id="6900000000000000000000b3">
+          <!-- DYNAMIC: date of watching (watched_at) -->
+          <div class="diary-date">28 Nov 2026</div>
+          <a class="poster-small" href="film.html?id=129">
+            <img src="../media/posters/129.jpg" alt="Spirited Away"> <!-- placeholder for later -->
+          </a>
+          <div class="diary-body">
+            <h3><a href="film.html?id=129">Spirited Away</a> <span class="year">2001</span></h3>
+            <!-- DYNAMIC: rating (optional, none for this entry) -->
+            <!-- DYNAMIC: review text (optional) -->
+            <p class="review-text">Rewatched with my little sister, she loved No-Face.</p>
+
+            <!-- DYNAMIC: edit form of this entry, only on your own profile, hidden until "Edit" is clicked
+                 PUT /diary-entries/{id} (api/routers/diary.py) -->
+            <form class="edit-form form-box" hidden>
+              <div class="form-row">
+                <label>Rating (optional)</label>
+                <select name="rating">
+                  <option value="" selected>No rating</option>
+                  <option value="0.5">½</option>
+                  <option value="1">★</option>
+                  <option value="1.5">★½</option>
+                  <option value="2">★★</option>
+                  <option value="2.5">★★½</option>
+                  <option value="3">★★★</option>
+                  <option value="3.5">★★★½</option>
+                  <option value="4">★★★★</option>
+                  <option value="4.5">★★★★½</option>
+                  <option value="5">★★★★★</option>
+                </select>
+              </div>
+              <div class="form-row">
+                <label>Review (optional)</label>
+                <textarea name="review_text">Rewatched with my little sister, she loved No-Face.</textarea>
+              </div>
+              <button type="submit" class="btn btn-green btn-small">Save</button>
+            </form>
+          </div>
+          <!-- DYNAMIC: edit / delete buttons, only on your own profile
+               Delete: DELETE /diary-entries/{id} (api/routers/diary.py) -->
+          <div class="diary-actions">
+            <button type="button" class="btn btn-blue btn-small diary-edit-btn">Edit</button>
+            <button type="button" class="btn btn-orange btn-small diary-delete-btn">Delete</button>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Followers and following lists -->
+    <div class="follow-lists">
+      <section id="followers">
+        <h2>Followers</h2>
+        <!-- DYNAMIC: list of followers, GET /users/{id}/followers (api/routers/users.py) -->
+        <ul class="user-list" id="followers-list">
+          <li class="user-item">
+            <img class="avatar" src="../media/avatars/2.png" alt="donaldgarcia"> <!-- placeholder for later -->
+            <a class="username" href="profile.html?id=68f769100000000000000002">donaldgarcia</a>
+          </li>
+          <li class="user-item">
+            <img class="avatar" src="../media/avatars/5.png" alt="hoffmanjennifer"> <!-- placeholder for later -->
+            <a class="username" href="profile.html?id=685e032f0000000000000005">hoffmanjennifer</a>
+          </li>
+          <li class="user-item">
+            <img class="avatar" src="../media/avatars/8.png" alt="jpeterson"> <!-- placeholder for later -->
+            <a class="username" href="profile.html?id=68ee829e0000000000000008">jpeterson</a>
+          </li>
+        </ul>
+      </section>
+
+      <section id="following">
+        <h2>Following</h2>
+        <!-- DYNAMIC: list of users followed, GET /users/{id}/following (api/routers/users.py) -->
+        <ul class="user-list" id="following-list">
+          <li class="user-item">
+            <img class="avatar" src="../media/avatars/2.png" alt="donaldgarcia"> <!-- placeholder for later -->
+            <a class="username" href="profile.html?id=68f769100000000000000002">donaldgarcia</a>
+          </li>
+          <li class="user-item">
+            <img class="avatar" src="../media/avatars/10.png" alt="jamesmichael"> <!-- placeholder for later -->
+            <a class="username" href="profile.html?id=6858d7ff000000000000000a">jamesmichael</a>
+          </li>
+        </ul>
+      </section>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>© Sara KLARIC, Arthur LE BOLLOCH, Sofiane BOUNEDJAR, Nassir CHAABANI - Université de Tours, M1 Intelligent Systems and Applications</p>
+    <p>
+      <img class="tmdb-logo" src="img/tmdb-logo.svg" alt="TMDB logo">
+      This school project uses the TMDB API but is not endorsed or certified by TMDB.
+    </p>
+  </footer>
+
+</body>
+</html>

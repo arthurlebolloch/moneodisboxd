@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Person - MONEODISBOXD</title>
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <img src="img/moneodisboxd-logo-512.png" alt="MONEODISBOXD logo">
+      <span>MONEODISBOXD</span>
+    </a>
+    <nav class="site-nav">
+      <a href="index.html">Home</a>
+      <!-- DYNAMIC: link to the logged user's profile (profile.html?id={user_id}) -->
+      <a href="profile.html" id="nav-profile">Profile</a>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <!-- DYNAMIC: person details, GET /people/{id} (api/routers/films.py), person id read from person.html?id=... -->
+    <section class="page-header" id="person-header">
+      <!-- DYNAMIC: photo -->
+      <img class="person-photo" id="person-photo" src="../media/people/138.jpg" alt="Quentin Tarantino"> <!-- placeholder for later -->
+
+      <div class="page-header-info">
+        <!-- DYNAMIC: name -->
+        <h1 id="person-name">Quentin Tarantino</h1>
+        <!-- DYNAMIC: birth date -->
+        <p>Born on <span id="person-birth-date">27 March 1963</span></p>
+        <!-- DYNAMIC: biography -->
+        <p id="person-biography">Quentin Jerome Tarantino (born March 27, 1963) is an American film director, screenwriter, producer, cinematographer and actor. In the early 1990s he was an independent filmmaker whose films used nonlinear storylines and aestheticization of violence. His films have earned him a variety of Academy Award, Golden Globe, BAFTA and Palme d'Or Awards and he has been nominated for Emmy and Grammy Awards.</p>
+      </div>
+    </section>
+
+    <!-- Films acted in, with the character played -->
+    <section id="acted-in">
+      <h2>Acted in</h2>
+      <!-- DYNAMIC: list of films acted in (acted_in[] of GET /people/{id}) -->
+      <ul class="poster-row" id="acted-in-list">
+        <li class="poster-card">
+          <a href="film.html?id=680">
+            <img src="../media/posters/680.jpg" alt="Pulp Fiction"> <!-- placeholder for later -->
+            <p><span class="poster-title">Pulp Fiction</span> 1994</p>
+          </a>
+          <p class="muted">as Jimmie Dimmick</p>
+        </li>
+        <li class="poster-card">
+          <a href="film.html?id=500">
+            <img src="../media/posters/500.jpg" alt="Reservoir Dogs"> <!-- placeholder for later -->
+            <p><span class="poster-title">Reservoir Dogs</span> 1992</p>
+          </a>
+          <p class="muted">as Mr. Brown</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Films worked on, with the role -->
+    <section id="worked-on">
+      <h2>Worked on</h2>
+      <!-- DYNAMIC: list of films worked on (worked_on[] of GET /people/{id}) -->
+      <ul class="poster-row" id="worked-on-list">
+        <li class="poster-card">
+          <a href="film.html?id=466272">
+            <img src="../media/posters/466272.jpg" alt="Once Upon a Time in... Hollywood"> <!-- placeholder for later -->
+            <p><span class="poster-title">Once Upon a Time in... Hollywood</span> 2019</p>
+          </a>
+          <p class="muted">Director, Writer, Producer</p>
+        </li>
+        <li class="poster-card">
+          <a href="film.html?id=68718">
+            <img src="../media/posters/68718.jpg" alt="Django Unchained"> <!-- placeholder for later -->
+            <p><span class="poster-title">Django Unchained</span> 2012</p>
+          </a>
+          <p class="muted">Director, Writer</p>
+        </li>
+        <li class="poster-card">
+          <a href="film.html?id=16869">
+            <img src="../media/posters/16869.jpg" alt="Inglourious Basterds"> <!-- placeholder for later -->
+            <p><span class="poster-title">Inglourious Basterds</span> 2009</p>
+          </a>
+          <p class="muted">Director, Writer</p>
+        </li>
+        <li class="poster-card">
+          <a href="film.html?id=680">
+            <img src="../media/posters/680.jpg" alt="Pulp Fiction"> <!-- placeholder for later -->
+            <p><span class="poster-title">Pulp Fiction</span> 1994</p>
+          </a>
+          <p class="muted">Director, Writer, Story</p>
+        </li>
+        <li class="poster-card">
+          <a href="film.html?id=500">
+            <img src="../media/posters/500.jpg" alt="Reservoir Dogs"> <!-- placeholder for later -->
+            <p><span class="poster-title">Reservoir Dogs</span> 1992</p>
+          </a>
+          <p class="muted">Director, Writer</p>
+        </li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>© Sara KLARIC, Arthur LE BOLLOCH, Sofiane BOUNEDJAR, Nassir CHAABANI - Université de Tours, M1 Intelligent Systems and Applications</p>
+    <p>
+      <img class="tmdb-logo" src="img/tmdb-logo.svg" alt="TMDB logo">
+      This school project uses the TMDB API but is not endorsed or certified by TMDB.
+    </p>
+  </footer>
+
+</body>
+</html>

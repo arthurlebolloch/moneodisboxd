@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in - MONEODISBOXD</title>
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="login-page">
+
+  <!-- No header on the login page: logo on top -->
+  <main class="container">
+    <div class="login-logo">
+      <img src="img/moneodisboxd-logo-512.png" alt="MONEODISBOXD logo">
+      <h1>MONEODISBOXD</h1>
+    </div>
+
+    <div class="login-forms">
+
+      <!-- DYNAMIC: login form, POST /auth/login (api/routers/auth.py)
+           success: save the token, redirect to index.html
+           failure: stay on the page and show the error in #login-error -->
+      <section class="form-box">
+        <h2>Log in</h2>
+        <form id="login-form">
+          <div class="form-row">
+            <label for="login-username">Username</label>
+            <input type="text" id="login-username" name="username" required>
+          </div>
+          <div class="form-row">
+            <label for="login-password">Password</label>
+            <input type="password" id="login-password" name="password" required>
+          </div>
+          <!-- DYNAMIC: error message (e.g. "Wrong username or password"), empty by default -->
+          <p id="login-error" class="error-message"></p>
+          <button type="submit" class="btn btn-green">Log in</button>
+        </form>
+      </section>
+
+      <!-- DYNAMIC: create-account form, POST /users (api/routers/auth.py)
+           success: save the token, redirect to index.html
+           failure: show the error in #register-error (e.g. "Username already taken") -->
+      <section class="form-box">
+        <h2>Create an account</h2>
+        <form id="register-form">
+          <div class="form-row">
+            <label for="register-username">Username</label>
+            <input type="text" id="register-username" name="username" required>
+          </div>
+          <div class="form-row">
+            <label for="register-password">Password</label>
+            <input type="password" id="register-password" name="password" required>
+          </div>
+          <div class="form-row">
+            <!-- note: for now the API expects profile_picture as a path "avatars/<file>.png" -->
+            <label for="register-picture">Profile picture</label>
+            <input type="file" id="register-picture" name="profile_picture" accept="image/*">
+          </div>
+          <!-- DYNAMIC: error message, empty by default -->
+          <p id="register-error" class="error-message"></p>
+          <button type="submit" class="btn btn-blue">Create account</button>
+        </form>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>© Sara KLARIC, Arthur LE BOLLOCH, Sofiane BOUNEDJAR, Nassir CHAABANI - Université de Tours, M1 Intelligent Systems and Applications</p>
+    <p>
+      <img class="tmdb-logo" src="img/tmdb-logo.svg" alt="TMDB logo">
+      This school project uses the TMDB API but is not endorsed or certified by TMDB.
+    </p>
+  </footer>
+
+</body>
+</html>

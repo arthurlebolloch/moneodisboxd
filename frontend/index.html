@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home - MONEODISBOXD</title>
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <img src="img/moneodisboxd-logo-512.png" alt="MONEODISBOXD logo">
+      <span>MONEODISBOXD</span>
+    </a>
+    <nav class="site-nav">
+      <a href="index.html" class="active">Home</a>
+      <!-- DYNAMIC: link to the logged user's profile (profile.html?id={user_id}) -->
+      <a href="profile.html" id="nav-profile">Profile</a>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <!-- Search a film by title, or list the films of a genre or a theme -->
+    <section class="search-bar">
+      <!-- DYNAMIC: search by title, GET /films?search={title} (api/routers/films.py) -->
+      <form id="search-form" class="form-inline">
+        <input type="search" id="search-title" name="search" placeholder="Search a film by title">
+        <button type="submit" class="btn btn-green">Search</button>
+      </form>
+
+      <!-- DYNAMIC: list by genre or theme, GET /films?genre={name} or GET /films?theme={name} (api/routers/films.py)
+           also opened from the genre / theme links of film.html (index.html?genre=... or index.html?theme=...) -->
+      <form id="browse-form" class="form-inline">
+        <select id="browse-type" name="type">
+          <option value="genre">Genre</option>
+          <option value="theme">Theme</option>
+        </select>
+        <input type="text" id="browse-name" name="name" placeholder="e.g. Drama, time travel">
+        <button type="submit" class="btn btn-blue">List films</button>
+      </form>
+    </section>
+
+    <!-- DYNAMIC: results of the search or of the genre / theme list, shown only after a search -->
+    <section id="search-results">
+      <!-- DYNAMIC: title of the results, e.g. "Results for ..." or "Films of the genre ..." -->
+      <h2 id="search-results-title">Films of the genre Science Fiction</h2>
+      <!-- DYNAMIC: list of found films (repeat .poster-card for each film) -->
+      <ul class="poster-row" id="search-results-list">
+        <li class="poster-card">
+          <a href="film.html?id=157336">
+            <img src="../media/posters/157336.jpg" alt="Interstellar"> <!-- placeholder for later -->
+            <p><span class="poster-title">Interstellar</span> 2014</p>
+          </a>
+        </li>
+        <li class="poster-card">
+          <a href="film.html?id=603">
+            <img src="../media/posters/603.jpg" alt="The Matrix"> <!-- placeholder for later -->
+            <p><span class="poster-title">The Matrix</span> 1999</p>
+          </a>
+        </li>
+        <li class="poster-card">
+          <a href="film.html?id=78">
+            <img src="../media/posters/78.jpg" alt="Blade Runner"> <!-- placeholder for later -->
+            <p><span class="poster-title">Blade Runner</span> 1982</p>
+          </a>
+        </li>
+        <li class="poster-card">
+          <a href="film.html?id=348">
+            <img src="../media/posters/348.jpg" alt="Alien"> <!-- placeholder for later -->
+            <p><span class="poster-title">Alien</span> 1979</p>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Trending films of the week -->
+    <section id="trending">
+      <h2>Trending films of the week</h2>
+      <!-- DYNAMIC: list of trending films, GET /films/trending (api/routers/films.py) -->
+      <ul class="poster-row" id="trending-list">
+        <li class="poster-card">
+          <a href="film.html?id=157336">
+            <img src="../media/posters/157336.jpg" alt="Interstellar"> <!-- placeholder for later -->
+          </a>
+        </li>
+        <li class="poster-card">
+          <a href="film.html?id=496243">
+            <img src="../media/posters/496243.jpg" alt="Parasite"> <!-- placeholder for later -->
+          </a>
+        </li>
+        <li class="poster-card">
+          <a href="film.html?id=680">
+            <img src="../media/posters/680.jpg" alt="Pulp Fiction"> <!-- placeholder for later -->
+          </a>
+        </li>
+        <li class="poster-card">
+          <a href="film.html?id=129">
+            <img src="../media/posters/129.jpg" alt="Spirited Away"> <!-- placeholder for later -->
+          </a>
+        </li>
+        <li class="poster-card">
+          <a href="film.html?id=550">
+            <img src="../media/posters/550.jpg" alt="Fight Club"> <!-- placeholder for later -->
+          </a>
+        </li>
+        <li class="poster-card">
+          <a href="film.html?id=155">
+            <img src="../media/posters/155.jpg" alt="The Dark Knight"> <!-- placeholder for later -->
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Recommended films, each with the reason of the recommendation -->
+    <section id="recommended-films">
+      <h2>Recommended films</h2>
+      <!-- DYNAMIC: list of recommended films with their reasons, GET /users/{id}/recommended-films (api/routers/recommendations.py) -->
+      <ul class="poster-row" id="recommended-films-list">
+        <li class="poster-card">
+          <a href="film.html?id=27205">
+            <img src="../media/posters/27205.jpg" alt="Inception"> <!-- placeholder for later -->
+            <p><span class="poster-title">Inception</span> 2010</p>
+          </a>
+          <!-- DYNAMIC: reason(s) of the recommendation -->
+          <p class="reason">Same director as Interstellar</p>
+        </li>
+        <li class="poster-card">
+          <a href="film.html?id=1124">
+            <img src="../media/posters/1124.jpg" alt="The Prestige"> <!-- placeholder for later -->
+            <p><span class="poster-title">The Prestige</span> 2006</p>
+          </a>
+          <!-- DYNAMIC: reason(s) of the recommendation -->
+          <p class="reason">Rated highly by @donaldgarcia</p>
+        </li>
+        <li class="poster-card">
+          <a href="film.html?id=16869">
+            <img src="../media/posters/16869.jpg" alt="Inglourious Basterds"> <!-- placeholder for later -->
+            <p><span class="poster-title">Inglourious Basterds</span> 2009</p>
+          </a>
+          <!-- DYNAMIC: reason(s) of the recommendation -->
+          <p class="reason">Same actor as Fight Club (Brad Pitt)</p>
+        </li>
+        <li class="poster-card">
+          <a href="film.html?id=78">
+            <img src="../media/posters/78.jpg" alt="Blade Runner"> <!-- placeholder for later -->
+            <p><span class="poster-title">Blade Runner</span> 1982</p>
+          </a>
+          <!-- DYNAMIC: reason(s) of the recommendation -->
+          <p class="reason">Same genre as The Matrix (Science Fiction)</p>
+        </li>
+        <li class="poster-card">
+          <a href="film.html?id=374720">
+            <img src="../media/posters/374720.jpg" alt="Dunkirk"> <!-- placeholder for later -->
+            <p><span class="poster-title">Dunkirk</span> 2017</p>
+          </a>
+          <!-- DYNAMIC: reason(s) of the recommendation -->
+          <p class="reason">Same theme as Inception (race against time)</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Recommended users to follow -->
+    <section id="recommended-users">
+      <h2>Recommended users</h2>
+      <!-- DYNAMIC: list of recommended users, GET /users/{id}/recommended-users (api/routers/recommendations.py) -->
+      <ul class="user-list" id="recommended-users-list">
+        <li class="user-item">
+          <img class="avatar" src="../media/avatars/3.png" alt="garzaanthony"> <!-- placeholder for later -->
+          <a class="username" href="profile.html?id=678e29a60000000000000003">garzaanthony</a>
+          <!-- DYNAMIC: follow button, POST /follows (api/routers/social.py) -->
+          <button type="button" class="btn btn-green btn-small follow-btn" data-user-id="678e29a60000000000000003">Follow</button>
+        </li>
+        <li class="user-item">
+          <img class="avatar" src="../media/avatars/4.png" alt="robinsonwilliam"> <!-- placeholder for later -->
+          <a class="username" href="profile.html?id=6866a7880000000000000004">robinsonwilliam</a>
+          <!-- DYNAMIC: follow button, POST /follows (api/routers/social.py) -->
+          <button type="button" class="btn btn-green btn-small follow-btn" data-user-id="6866a7880000000000000004">Follow</button>
+        </li>
+        <li class="user-item">
+          <img class="avatar" src="../media/avatars/9.png" alt="susanrogers"> <!-- placeholder for later -->
+          <a class="username" href="profile.html?id=6773d63d0000000000000009">susanrogers</a>
+          <!-- DYNAMIC: follow button, POST /follows (api/routers/social.py) -->
+          <button type="button" class="btn btn-green btn-small follow-btn" data-user-id="6773d63d0000000000000009">Follow</button>
+        </li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>© Sara KLARIC, Arthur LE BOLLOCH, Sofiane BOUNEDJAR, Nassir CHAABANI - Université de Tours, M1 Intelligent Systems and Applications</p>
+    <p>
+      <img class="tmdb-logo" src="img/tmdb-logo.svg" alt="TMDB logo">
+      This school project uses the TMDB API but is not endorsed or certified by TMDB.
+    </p>
+  </footer>
+
+</body>
+</html>

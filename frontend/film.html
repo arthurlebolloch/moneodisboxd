@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Film - MONEODISBOXD</title>
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <img src="img/moneodisboxd-logo-512.png" alt="MONEODISBOXD logo">
+      <span>MONEODISBOXD</span>
+    </a>
+    <nav class="site-nav">
+      <a href="index.html">Home</a>
+      <!-- DYNAMIC: link to the logged user's profile (profile.html?id={user_id}) -->
+      <a href="profile.html" id="nav-profile">Profile</a>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <!-- DYNAMIC: film details, GET /films/{id} (api/routers/films.py), film id read from film.html?id=... -->
+    <section class="page-header" id="film-header">
+      <!-- DYNAMIC: poster -->
+      <img class="page-header-poster" id="film-poster" src="../media/posters/157336.jpg" alt="Interstellar poster"> <!-- placeholder for later -->
+
+      <div class="page-header-info">
+        <!-- DYNAMIC: title and release year -->
+        <h1><span id="film-title">Interstellar</span> <span class="year" id="film-year">2014</span></h1>
+        <!-- DYNAMIC: synopsis -->
+        <p id="film-synopsis">The adventures of a group of explorers who make use of a newly discovered wormhole to surpass the limitations on human space travel and conquer the vast distances involved in an interstellar voyage.</p>
+
+        <div class="film-stats">
+          <!-- DYNAMIC: average rating in stars (average_rating) -->
+          <span class="average"><span class="stars" id="film-stars">★★★★½</span> <span id="film-average">4.3</span></span>
+          <!-- DYNAMIC: number of ratings (rating_count) -->
+          <span><strong id="film-rating-count">1,248</strong> ratings</span>
+          <!-- DYNAMIC: number of likes (like_count) -->
+          <span class="likes">♥ <strong id="film-like-count">532</strong> likes</span>
+          <!-- DYNAMIC: like / unlike the film, POST /likes or DELETE /likes/film/{id} (api/routers/likes.py)
+               text switches between "Like" and "Unlike" (liked_by_me) -->
+          <button type="button" class="btn btn-orange" id="film-like-btn">♥ Like</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Add the film to the diary -->
+    <section id="add-to-diary">
+      <h2>Add to diary</h2>
+      <!-- DYNAMIC: add to diary form, POST /diary-entries (api/routers/diary.py) -->
+      <form id="diary-form" class="form-box">
+        <div class="form-inline form-row">
+          <div>
+            <label for="diary-watched-at">Watched on</label>
+            <input type="date" id="diary-watched-at" name="watched_at">
+          </div>
+          <div>
+            <label for="diary-rating">Rating (optional)</label>
+            <select id="diary-rating" name="rating">
+              <option value="">No rating</option>
+              <option value="0.5">½</option>
+              <option value="1">★</option>
+              <option value="1.5">★½</option>
+              <option value="2">★★</option>
+              <option value="2.5">★★½</option>
+              <option value="3">★★★</option>
+              <option value="3.5">★★★½</option>
+              <option value="4">★★★★</option>
+              <option value="4.5">★★★★½</option>
+              <option value="5">★★★★★</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <label for="diary-review">Review (optional)</label>
+          <textarea id="diary-review" name="review_text" placeholder="Add a review..."></textarea>
+        </div>
+        <!-- DYNAMIC: error message, empty by default -->
+        <p id="diary-error" class="error-message"></p>
+        <button type="submit" class="btn btn-green">Save</button>
+      </form>
+    </section>
+
+    <!-- Cast: actor + character, links to person.html -->
+    <section id="cast">
+      <h2>Cast</h2>
+      <!-- DYNAMIC: list of cast members (cast[] of GET /films/{id}) -->
+      <ul class="people-list" id="cast-list">
+        <li>
+          <a class="person-chip" href="person.html?id=10297">
+            <img src="../media/people/10297.jpg" alt="Matthew McConaughey"> <!-- placeholder for later -->
+            <p>Matthew McConaughey<br><span class="muted">Cooper</span></p>
+          </a>
+        </li>
+        <li>
+          <a class="person-chip" href="person.html?id=1813">
+            <img src="../media/people/1813.jpg" alt="Anne Hathaway"> <!-- placeholder for later -->
+            <p>Anne Hathaway<br><span class="muted">Brand</span></p>
+          </a>
+        </li>
+        <li>
+          <a class="person-chip" href="person.html?id=3895">
+            <img src="../media/people/3895.jpg" alt="Michael Caine"> <!-- placeholder for later -->
+            <p>Michael Caine<br><span class="muted">Professor Brand</span></p>
+          </a>
+        </li>
+        <li>
+          <a class="person-chip" href="person.html?id=83002">
+            <img src="../media/people/83002.jpg" alt="Jessica Chastain"> <!-- placeholder for later -->
+            <p>Jessica Chastain<br><span class="muted">Murph</span></p>
+          </a>
+        </li>
+        <li>
+          <a class="person-chip" href="person.html?id=1893">
+            <img src="../media/people/1893.jpg" alt="Casey Affleck"> <!-- placeholder for later -->
+            <p>Casey Affleck<br><span class="muted">Tom</span></p>
+          </a>
+        </li>
+        <li>
+          <a class="person-chip" href="person.html?id=1892">
+            <img src="../media/people/1892.jpg" alt="Matt Damon"> <!-- placeholder for later -->
+            <p>Matt Damon<br><span class="muted">Mann</span></p>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Crew: name + role, links to person.html -->
+    <section id="crew">
+      <h2>Crew</h2>
+      <!-- DYNAMIC: list of crew members (crew[] of GET /films/{id}) -->
+      <ul class="people-list" id="crew-list">
+        <li>
+          <a class="person-chip" href="person.html?id=525">
+            <img src="../media/people/525.jpg" alt="Christopher Nolan"> <!-- placeholder for later -->
+            <p>Christopher Nolan<br><span class="muted">Director, Writer, Producer</span></p>
+          </a>
+        </li>
+        <li>
+          <a class="person-chip" href="person.html?id=527">
+            <img src="../media/people/527.jpg" alt="Jonathan Nolan"> <!-- placeholder for later -->
+            <p>Jonathan Nolan<br><span class="muted">Writer</span></p>
+          </a>
+        </li>
+        <li>
+          <a class="person-chip" href="person.html?id=556">
+            <img src="../media/people/556.jpg" alt="Emma Thomas"> <!-- placeholder for later -->
+            <p>Emma Thomas<br><span class="muted">Producer</span></p>
+          </a>
+        </li>
+        <li>
+          <a class="person-chip" href="person.html?id=74401">
+            <img src="../media/people/74401.jpg" alt="Hoyte van Hoytema"> <!-- placeholder for later -->
+            <p>Hoyte van Hoytema<br><span class="muted">Director of Photography</span></p>
+          </a>
+        </li>
+        <li>
+          <a class="person-chip" href="person.html?id=3904">
+            <img src="../media/people/3904.jpg" alt="Lee Smith"> <!-- placeholder for later -->
+            <p>Lee Smith<br><span class="muted">Editor</span></p>
+          </a>
+        </li>
+        <li>
+          <a class="person-chip" href="person.html?id=947">
+            <img src="../media/people/947.jpg" alt="Hans Zimmer"> <!-- placeholder for later -->
+            <p>Hans Zimmer<br><span class="muted">Original Music Composer</span></p>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Details: studios, countries, languages, genres, themes, releases -->
+    <section id="details">
+      <h2>Details</h2>
+      <dl class="details">
+        <dt>Studios</dt>
+        <!-- DYNAMIC: list of studios -->
+        <dd class="tag-list" id="film-studios">
+          <span class="tag">Legendary Pictures</span>
+          <span class="tag">Syncopy</span>
+          <span class="tag">Lynda Obst Productions</span>
+        </dd>
+
+        <dt>Countries</dt>
+        <!-- DYNAMIC: list of countries -->
+        <dd class="tag-list" id="film-countries">
+          <span class="tag">United Kingdom</span>
+          <span class="tag">United States</span>
+        </dd>
+
+        <dt>Primary language</dt>
+        <!-- DYNAMIC: primary language -->
+        <dd class="tag-list" id="film-primary-language">
+          <span class="tag">English</span>
+        </dd>
+
+        <dt>Spoken languages</dt>
+        <!-- DYNAMIC: list of spoken languages -->
+        <dd class="tag-list" id="film-spoken-languages">
+          <span class="tag">English</span>
+        </dd>
+
+        <dt>Genres</dt>
+        <!-- DYNAMIC: list of genres, each opens the related films (index.html?genre={name}, GET /films?genre={name}) -->
+        <dd class="tag-list" id="film-genres">
+          <a class="tag" href="index.html?genre=Adventure">Adventure</a>
+          <a class="tag" href="index.html?genre=Drama">Drama</a>
+          <a class="tag" href="index.html?genre=Science%20Fiction">Science Fiction</a>
+        </dd>
+
+        <dt>Themes</dt>
+        <!-- DYNAMIC: list of themes, each opens the related films (index.html?theme={name}, GET /films?theme={name}) -->
+        <dd class="tag-list" id="film-themes">
+          <a class="tag" href="index.html?theme=space%20travel">space travel</a>
+          <a class="tag" href="index.html?theme=time%20travel">time travel</a>
+          <a class="tag" href="index.html?theme=race%20against%20time">race against time</a>
+          <a class="tag" href="index.html?theme=artificial%20intelligence%20(a.i.)">artificial intelligence (a.i.)</a>
+          <a class="tag" href="index.html?theme=dystopia">dystopia</a>
+          <a class="tag" href="index.html?theme=family%20relationships">family relationships</a>
+        </dd>
+
+        <dt>Releases</dt>
+        <dd>
+          <table class="releases-table">
+            <thead>
+              <tr>
+                <th>Type</th>
+                <th>Country</th>
+                <th>Date</th>
+                <th>Age classification</th>
+              </tr>
+            </thead>
+            <!-- DYNAMIC: list of releases (releases[] of GET /films/{id}), one row per release -->
+            <tbody id="film-releases">
+              <tr>
+                <td>Premiere</td>
+                <td>US</td>
+                <td>26 Oct 2014</td>
+                <td>-</td>
+              </tr>
+              <tr>
+                <td>Theatrical limited</td>
+                <td>US</td>
+                <td>4 Nov 2014</td>
+                <td>PG-13</td>
+              </tr>
+              <tr>
+                <td>Theatrical</td>
+                <td>FR</td>
+                <td>5 Nov 2014</td>
+                <td>TP</td>
+              </tr>
+              <tr>
+                <td>Theatrical</td>
+                <td>GB</td>
+                <td>7 Nov 2014</td>
+                <td>12A</td>
+              </tr>
+              <tr>
+                <td>Digital</td>
+                <td>GB</td>
+                <td>31 Mar 2015</td>
+                <td>12A</td>
+              </tr>
+              <tr>
+                <td>Physical</td>
+                <td>US</td>
+                <td>31 Mar 2015</td>
+                <td>PG-13</td>
+              </tr>
+            </tbody>
+          </table>
+        </dd>
+      </dl>
+    </section>
+
+    <!-- Popular reviews (most liked) -->
+    <section id="popular-reviews">
+      <h2>Popular reviews</h2>
+      <!-- DYNAMIC: list of popular reviews, GET /films/{id}/reviews/popular (api/routers/diary.py) -->
+      <div id="popular-reviews-list">
+
+        <!-- DYNAMIC: one review (repeat .review for each review) -->
+        <article class="review" data-review-id="6900000000000000000000a1">
+          <img class="avatar" src="../media/avatars/2.png" alt="donaldgarcia"> <!-- placeholder for later -->
+          <div class="review-body">
+            <div class="review-meta">
+              <a href="profile.html?id=68f769100000000000000002">donaldgarcia</a>
+              <span class="stars">★★★★★</span>
+            </div>
+            <p class="review-text">Watched it for the third time and the docking scene still has me holding my breath. The music does half the work.</p>
+            <div class="review-actions">
+              <!-- DYNAMIC: like / unlike the review, POST /likes or DELETE /likes/review/{id} (api/routers/likes.py) -->
+              <button type="button" class="btn btn-orange btn-small review-like-btn">♥ Like</button>
+              <!-- DYNAMIC: number of likes of the review -->
+              <span class="likes"><span class="review-like-count">87</span> likes</span>
+            </div>
+            <!-- DYNAMIC: latest comments of the review -->
+            <ul class="comments">
+              <li class="comment">
+                <img class="avatar avatar-small" src="../media/avatars/5.png" alt="hoffmanjennifer"> <!-- placeholder for later -->
+                <p><a href="profile.html?id=685e032f0000000000000005">hoffmanjennifer</a> Totally agree, the organ in that scene!</p>
+              </li>
+              <li class="comment">
+                <img class="avatar avatar-small" src="../media/avatars/8.png" alt="jpeterson"> <!-- placeholder for later -->
+                <p><a href="profile.html?id=68ee829e0000000000000008">jpeterson</a> Best seen in IMAX.</p>
+              </li>
+            </ul>
+            <!-- DYNAMIC: comment form, POST /diary-entries/{id}/comments (api/routers/diary.py) -->
+            <form class="comment-form form-inline">
+              <input type="text" name="text" placeholder="Write a comment...">
+              <button type="submit" class="btn btn-small">Comment</button>
+            </form>
+          </div>
+        </article>
+
+        <!-- DYNAMIC: one review (repeat .review for each review) -->
+        <article class="review" data-review-id="6900000000000000000000a2">
+          <img class="avatar" src="../media/avatars/1.png" alt="johnsonjoshua"> <!-- placeholder for later -->
+          <div class="review-body">
+            <div class="review-meta">
+              <a href="profile.html?id=68f4fd4b0000000000000001">johnsonjoshua</a>
+              <span class="stars">★★★★</span>
+            </div>
+            <p class="review-text">A bit long in the middle, but the ending makes up for everything.</p>
+            <div class="review-actions">
+              <!-- DYNAMIC: like / unlike the review, POST /likes or DELETE /likes/review/{id} (api/routers/likes.py) -->
+              <button type="button" class="btn btn-orange btn-small review-like-btn">♥ Like</button>
+              <!-- DYNAMIC: number of likes of the review -->
+              <span class="likes"><span class="review-like-count">41</span> likes</span>
+            </div>
+            <!-- DYNAMIC: latest comments of the review -->
+            <ul class="comments">
+              <li class="comment">
+                <img class="avatar avatar-small" src="../media/avatars/3.png" alt="garzaanthony"> <!-- placeholder for later -->
+                <p><a href="profile.html?id=678e29a60000000000000003">garzaanthony</a> The middle is the best part though.</p>
+              </li>
+            </ul>
+            <!-- DYNAMIC: comment form, POST /diary-entries/{id}/comments (api/routers/diary.py) -->
+            <form class="comment-form form-inline">
+              <input type="text" name="text" placeholder="Write a comment...">
+              <button type="submit" class="btn btn-small">Comment</button>
+            </form>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Recent reviews (latest published) -->
+    <section id="recent-reviews">
+      <h2>Recent reviews</h2>
+      <!-- DYNAMIC: list of recent reviews, GET /films/{id}/reviews/recent (api/routers/diary.py) -->
+      <div id="recent-reviews-list">
+
+        <!-- DYNAMIC: one review (repeat .review for each review) -->
+        <article class="review" data-review-id="6900000000000000000000a3">
+          <img class="avatar" src="../media/avatars/9.png" alt="susanrogers"> <!-- placeholder for later -->
+          <div class="review-body">
+            <div class="review-meta">
+              <a href="profile.html?id=6773d63d0000000000000009">susanrogers</a>
+              <span class="stars">★★★½</span>
+            </div>
+            <p class="review-text">Beautiful to look at, but I did not understand the last 20 minutes.</p>
+            <div class="review-actions">
+              <!-- DYNAMIC: like / unlike the review, POST /likes or DELETE /likes/review/{id} (api/routers/likes.py) -->
+              <button type="button" class="btn btn-orange btn-small review-like-btn">♥ Like</button>
+              <!-- DYNAMIC: number of likes of the review -->
+              <span class="likes"><span class="review-like-count">2</span> likes</span>
+            </div>
+            <!-- DYNAMIC: latest comments of the review (empty here) -->
+            <ul class="comments"></ul>
+            <!-- DYNAMIC: comment form, POST /diary-entries/{id}/comments (api/routers/diary.py) -->
+            <form class="comment-form form-inline">
+              <input type="text" name="text" placeholder="Write a comment...">
+              <button type="submit" class="btn btn-small">Comment</button>
+            </form>
+          </div>
+        </article>
+
+        <!-- DYNAMIC: one review (repeat .review for each review) -->
+        <article class="review" data-review-id="6900000000000000000000a4">
+          <img class="avatar" src="../media/avatars/4.png" alt="robinsonwilliam"> <!-- placeholder for later -->
+          <div class="review-body">
+            <div class="review-meta">
+              <a href="profile.html?id=6866a7880000000000000004">robinsonwilliam</a>
+              <span class="stars">★★★★½</span>
+            </div>
+            <p class="review-text">"Love is the one thing we're capable of perceiving that transcends time and space."</p>
+            <div class="review-actions">
+              <!-- DYNAMIC: like / unlike the review, POST /likes or DELETE /likes/review/{id} (api/routers/likes.py) -->
+              <button type="button" class="btn btn-orange btn-small review-like-btn">♥ Like</button>
+              <!-- DYNAMIC: number of likes of the review -->
+              <span class="likes"><span class="review-like-count">5</span> likes</span>
+            </div>
+            <!-- DYNAMIC: latest comments of the review -->
+            <ul class="comments">
+              <li class="comment">
+                <img class="avatar avatar-small" src="../media/avatars/2.png" alt="donaldgarcia"> <!-- placeholder for later -->
+                <p><a href="profile.html?id=68f769100000000000000002">donaldgarcia</a> Great quote.</p>
+              </li>
+            </ul>
+            <!-- DYNAMIC: comment form, POST /diary-entries/{id}/comments (api/routers/diary.py) -->
+            <form class="comment-form form-inline">
+              <input type="text" name="text" placeholder="Write a comment...">
+              <button type="submit" class="btn btn-small">Comment</button>
+            </form>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>© Sara KLARIC, Arthur LE BOLLOCH, Sofiane BOUNEDJAR, Nassir CHAABANI - Université de Tours, M1 Intelligent Systems and Applications</p>
+    <p>
+      <img class="tmdb-logo" src="img/tmdb-logo.svg" alt="TMDB logo">
+      This school project uses the TMDB API but is not endorsed or certified by TMDB.
+    </p>
+  </footer>
+
+</body>
+</html>
