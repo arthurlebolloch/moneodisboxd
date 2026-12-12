@@ -1,170 +1,129 @@
-document.addEventListener('DOMContentLoaded', async () => {
-    const token = localStorage.getItem('token');
-    const userId = localStorage.getItem('user_id');
-    
-    if (!token) {
-        window.location.href = 'login.html';
-        return;
-    }
+document.addEventListener('DOMContentLoaded', () => {
+    const userId = requireLogin();
+    if (!userId) return;
 
-    const navProfile = document.getElementById('nav-profile');
-    if (navProfile && userId) {
-        navProfile.href = `profile.html?id=${userId}`;
-    }
+    const resultsSection = document.getElementById('search-results');
+    const resultsTitle = document.getElementById('search-results-title');
+    const resultsList = document.getElementById('search-results-list');
+    resultsSection.hidden = true;   // only shown after a search
 
-    const fallbackPoster = "data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='450'%3E%3Crect width='100%25' height='100%25' fill='%232a2a2a'/%3E%3Ctext x='50%25' y='50%25' fill='%23888' font-family='sans-serif' font-size='18' text-anchor='middle'%3ENo Poster%3C/text%3E%3C/svg%3E";
-    const fallbackAvatar = "data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Crect width='100%25' height='100%25' fill='%23444'/%3E%3C/svg%3E";
-
-    function createFilmCard(film, reason = null) {
-        const posterUrl = film.poster ? `http://localhost:8000/media/${film.poster}` : fallbackPoster;
-        const reasonHtml = reason ? `<p class="reason">${reason}</p>` : '';
-
-        return `
-            <li class="poster-card">
-                <a href="film.html?id=${film.film_id || film.id}">
-                    <img src="${posterUrl}" onerror="this.src='${fallbackPoster}'" alt="${film.title}">
-                    <p><span class="poster-title">${film.title}</span> ${film.year || ''}</p>
-                </a>
-                ${reasonHtml}
-            </li>
-        `;
-    }
-
-    try {
-        const trendingFilms = await fetchAPI('/films/trending');
-        const trendingList = document.getElementById('trending-list');
-        if (trendingFilms && trendingFilms.length > 0 && trendingList) {
-            trendingList.innerHTML = trendingFilms.map(film => createFilmCard(film)).join('');
-        }
-    } catch (error) {
-        console.error("Error trending:", error);
-    }
-
-    try {
-        const recFilms = await fetchAPI(`/users/${userId}/recommended-films`);
-        const recFilmsList = document.getElementById('recommended-films-list');
-        if (recFilms && recFilms.length > 0 && recFilmsList) {
-            recFilmsList.innerHTML = recFilms.map(item => {
-                const filmData = item.film || item; 
-                const reasonText = item.reason || "Recommended for you";
-                return createFilmCard(filmData, reasonText);
-            }).join('');
-        }
-    } catch (error) {
-        console.error("Error recommended films:", error);
-    }
-
-    try {
-        const recUsers = await fetchAPI(`/users/${userId}/recommended-users`);
-        const recUsersList = document.getElementById('recommended-users-list');
-        
-        if (recUsers && recUsers.length > 0 && recUsersList) {
-            recUsersList.innerHTML = recUsers.map(user => {
-                const avatarUrl = user.profile_picture ? `http://localhost:8000/media/${user.profile_picture}` : fallbackAvatar;
-                return `
-                    <li class="user-item">
-                        <img class="avatar" src="${avatarUrl}" onerror="this.src='${fallbackAvatar}'" alt="${user.username}">
-                        <a class="username" href="profile.html?id=${user.user_id}">${user.username}</a>
-                        <button type="button" class="btn btn-green btn-small follow-btn" data-user-id="${user.user_id}">Follow</button>
-                    </li>
-                `;
-            }).join('');
-
-            attachFollowEvents(recUsersList);
-        }
-    } catch (error) {
-        console.error("Error recommended users:", error);
-    }
-
-    function attachFollowEvents(container) {
-        const followBtns = container.querySelectorAll('.follow-btn');
-        followBtns.forEach(btn => {
-            btn.addEventListener('click', async () => {
-                const targetUserId = btn.dataset.userId;
-                try {
-                    await fetchAPI('/follows', {
-                        method: 'POST',
-                        body: JSON.stringify({ followed_id: targetUserId })
-                    });
-                    btn.textContent = "Following";
-                    btn.className = "btn btn-orange btn-small follow-btn";
-                    btn.disabled = true;
-                } catch (error) {
-                    console.error("Error following:", error);
-                }
-            });
-        });
-    }
-
-    async function fetchAndDisplayBrowseResults(type, name) {
+    // ---------------------------------------------------------------- trending
+    async function loadTrending() {
+        const list = document.getElementById('trending-list');
+        showMessage(list, 'Loading...');
         try {
-            const results = await fetchAPI(`/films?${type}=${encodeURIComponent(name)}`);
-            displaySearchResults(results, `Films of the ${type} "${name}"`);
-            const resultsSection = document.getElementById('search-results');
-            if (resultsSection) {
-                resultsSection.scrollIntoView({ behavior: 'smooth' });
-            }
+            const films = await fetchAPI('/films/trending');
+            if (films.length === 0) return showMessage(list, 'No trending films this week yet.');
+            list.innerHTML = films.map(f => filmCardHtml(f)).join('');
         } catch (error) {
-            console.error("Browse error:", error);
+            showMessage(list, `Could not load trending films: ${error.message}`);
         }
     }
 
-    const searchForm = document.getElementById('search-form');
-    if (searchForm) {
-        searchForm.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const searchTitle = document.getElementById('search-title').value.trim();
-            if (!searchTitle) return;
-
-            try {
-                const results = await fetchAPI(`/films?search=${encodeURIComponent(searchTitle)}`);
-                displaySearchResults(results, `Results for "${searchTitle}"`);
-            } catch (error) {
-                console.error("Search error:", error);
+    // ------------------------------------------------------- recommended films
+    async function loadRecommendedFilms() {
+        const list = document.getElementById('recommended-films-list');
+        showMessage(list, 'Loading...');
+        try {
+            const films = await fetchAPI(`/users/${encodeURIComponent(userId)}/recommended-films`);
+            if (films.length === 0) {
+                return showMessage(list, 'No recommendations yet: rate, like or favorite some films, or follow other users.');
             }
-        });
-    }
-
-    const browseForm = document.getElementById('browse-form');
-    if (browseForm) {
-        browseForm.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const type = document.getElementById('browse-type').value;
-            const name = document.getElementById('browse-name').value.trim();
-            if (!name) return;
-            fetchAndDisplayBrowseResults(type, name);
-        });
-    }
-
-    function displaySearchResults(films, titleText) {
-        const resultsSection = document.getElementById('search-results');
-        const resultsTitle = document.getElementById('search-results-title');
-        const resultsList = document.getElementById('search-results-list');
-        
-        if (!resultsSection || !resultsList) return;
-
-        resultsSection.style.display = 'block';
-        resultsTitle.textContent = titleText;
-
-        if (films.length === 0) {
-            resultsList.innerHTML = '<p style="color: white;">No films found.</p>';
-            return;
+            list.innerHTML = films.map(f => {
+                const reasons = (f.reasons || []).join(', ');
+                return filmCardHtml(f, reasons ? `<p class="reason">${escapeHtml(reasons)}</p>` : '');
+            }).join('');
+        } catch (error) {
+            showMessage(list, `Could not load recommended films: ${error.message}`);
         }
-
-        resultsList.innerHTML = films.map(film => createFilmCard(film)).join('');
     }
 
-    const urlParams = new URLSearchParams(window.location.search);
-    const genreParam = urlParams.get('genre');
-    const themeParam = urlParams.get('theme');
-
-    if (genreParam) {
-        document.getElementById('browse-type').value = 'genre';
-        document.getElementById('browse-name').value = genreParam;
-        fetchAndDisplayBrowseResults('genre', genreParam);
-    } else if (themeParam) {
-        document.getElementById('browse-type').value = 'theme';
-        document.getElementById('browse-name').value = themeParam;
-        fetchAndDisplayBrowseResults('theme', themeParam);
+    // ------------------------------------------------------- recommended users
+    async function loadRecommendedUsers() {
+        const list = document.getElementById('recommended-users-list');
+        showMessage(list, 'Loading...');
+        try {
+            const users = await fetchAPI(`/users/${encodeURIComponent(userId)}/recommended-users`);
+            if (users.length === 0) return showMessage(list, 'No users to recommend yet.');
+            list.innerHTML = users.map(u => userItemHtml(u,
+                `<button type="button" class="btn btn-green btn-small follow-btn" data-user-id="${escapeHtml(u.user_id)}">Follow</button>`
+            )).join('');
+        } catch (error) {
+            showMessage(list, `Could not load recommended users: ${error.message}`);
+        }
     }
+
+    // follow / unfollow a recommended user (one listener for the whole list)
+    document.getElementById('recommended-users-list').addEventListener('click', async (e) => {
+        const btn = e.target.closest('.follow-btn');
+        if (!btn) return;
+        const targetId = btn.dataset.userId;
+        const following = btn.dataset.following === 'true';
+        btn.disabled = true;
+        try {
+            if (following) {
+                await fetchAPI(`/follows/${encodeURIComponent(targetId)}`, { method: 'DELETE' });
+            } else {
+                await fetchAPI('/follows', { method: 'POST', body: JSON.stringify({ followed_id: targetId }) });
+            }
+            btn.dataset.following = String(!following);
+            btn.textContent = following ? 'Follow' : 'Unfollow';
+            btn.className = `btn ${following ? 'btn-green' : 'btn-orange'} btn-small follow-btn`;
+        } catch (error) {
+            alert(`Could not ${following ? 'unfollow' : 'follow'} this user: ${error.message}`);
+        } finally {
+            btn.disabled = false;
+        }
+    });
+
+    // ------------------------------------------------------ search and browse
+    async function showResults(query, title, emptyText = 'No films found.') {
+        resultsSection.hidden = false;
+        resultsTitle.textContent = title;
+        showMessage(resultsList, 'Searching...');
+        try {
+            const films = await fetchAPI(`/films?${query}&limit=200`);   // 200: API maximum (default 50)
+            if (films.length === 0) return showMessage(resultsList, emptyText);
+            resultsList.innerHTML = films.map(f => filmCardHtml(f)).join('');
+        } catch (error) {
+            showMessage(resultsList, `Search failed: ${error.message}`);
+        }
+        resultsSection.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function browse(type, name) {
+        // the API matches the full name only (case ignored): "Drama" works, "Dram" does not
+        showResults(`${type}=${encodeURIComponent(name)}`, `Films of the ${type} "${name}"`,
+            `No films found. Type the full ${type} name (e.g. ${type === 'genre' ? '"Drama"' : '"time travel"'}), ` +
+            `or click a ${type} on a film page to see the names used.`);
+    }
+
+    document.getElementById('search-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const title = document.getElementById('search-title').value.trim();
+        if (title) showResults(`search=${encodeURIComponent(title)}`, `Results for "${title}"`);
+    });
+
+    document.getElementById('browse-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const type = document.getElementById('browse-type').value;
+        const name = document.getElementById('browse-name').value.trim();
+        if (name) browse(type, name);
+    });
+
+    // opened from a genre / theme link of film.html: index.html?genre=... or index.html?theme=...
+    const params = new URLSearchParams(window.location.search);
+    for (const type of ['genre', 'theme']) {
+        const name = params.get(type);
+        if (name) {
+            document.getElementById('browse-type').value = type;
+            document.getElementById('browse-name').value = name;
+            browse(type, name);
+            break;
+        }
+    }
+
+    loadTrending();
+    loadRecommendedFilms();
+    loadRecommendedUsers();
 });

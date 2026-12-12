@@ -255,6 +255,10 @@ textarea {
   min-height: 20px;
 }
 
+.success-message {
+  color: #00e054;
+}
+
 /* ---------- Stars and counters ---------- */
 .stars {
   color: #00e054;
@@ -646,6 +650,10 @@ a.tag:hover {
 }
 
 .favorites-form {
+  margin-top: 15px;
+}
+
+.show-more {
   margin-top: 15px;
 }
 

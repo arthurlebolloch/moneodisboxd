@@ -1,314 +1,272 @@
-document.addEventListener('DOMContentLoaded', async () => {
-    const token = localStorage.getItem('token');
-    if (!token) {
-        window.location.href = 'login.html';
-        return;
-    }
+document.addEventListener('DOMContentLoaded', () => {
+    if (!requireLogin()) return;
 
-    const urlParams = new URLSearchParams(window.location.search);
-    const filmId = urlParams.get('id');
-
+    const filmId = new URLSearchParams(window.location.search).get('id');
     if (!filmId) {
         window.location.href = 'index.html';
         return;
     }
+    const filmPath = `/films/${encodeURIComponent(filmId)}`;
 
-    const fallbackPoster = "data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='450'%3E%3Crect width='100%25' height='100%25' fill='%232a2a2a'/%3E%3Ctext x='50%25' y='50%25' fill='%23888' font-family='sans-serif' font-size='18' text-anchor='middle'%3ENo Poster%3C/text%3E%3C/svg%3E";
-    const fallbackAvatar = "data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Crect width='100%25' height='100%25' fill='%23444'/%3E%3C/svg%3E";
-
-    const likeBtn = document.getElementById('film-like-btn');
-    const likeCountElement = document.getElementById('film-like-count');
+    const $ = (id) => document.getElementById(id);
+    const likeBtn = $('film-like-btn');
     let isLiked = false;
 
-    try {
-        const film = await fetchAPI(`/films/${filmId}`);
-        
-        document.getElementById('film-title').textContent = film.title || '';
-        document.getElementById('film-year').textContent = film.year || '';
-        document.getElementById('film-synopsis').textContent = film.synopsis || '';
-        document.getElementById('film-average').textContent = film.average_rating ? film.average_rating.toFixed(1) : '0.0';
-        document.getElementById('film-rating-count').textContent = film.rating_count || 0;
-        document.getElementById('film-like-count').textContent = film.like_count || 0;
-
-        const posterImg = document.getElementById('film-poster');
-        if (posterImg && film.poster) {
-            posterImg.src = `http://localhost:8000/media/${film.poster}`;
-            posterImg.onerror = () => { posterImg.src = fallbackPoster; };
-        }
-
-        isLiked = film.liked_by_me || film.user_has_liked || false;
-        updateLikeButtonUI();
-
-        const castList = document.getElementById('cast-list');
-        if (castList && film.cast && film.cast.length > 0) {
-            castList.innerHTML = film.cast.map(c => {
-                const personPhoto = `http://localhost:8000/media/people/${c.person_id}.jpg`;
-                return `
-                    <li>
-                        <a class="person-chip" href="person.html?id=${c.person_id}">
-                            <img src="${personPhoto}" onerror="this.src='${fallbackAvatar}'" alt="${c.name}">
-                            <p>${c.name}<br><span class="muted">${c.character || ''}</span></p>
-                        </a>
-                    </li>
-                `;
-            }).join('');
-        }
-
-        const crewList = document.getElementById('crew-list');
-        if (crewList && film.crew && film.crew.length > 0) {
-            crewList.innerHTML = film.crew.map(c => {
-                const personPhoto = `http://localhost:8000/media/people/${c.person_id}.jpg`;
-                return `
-                    <li>
-                        <a class="person-chip" href="person.html?id=${c.person_id}">
-                            <img src="${personPhoto}" onerror="this.src='${fallbackAvatar}'" alt="${c.name}">
-                            <p>${c.name}<br><span class="muted">${c.role || ''}</span></p>
-                        </a>
-                    </li>
-                `;
-            }).join('');
-        }
-
-        const studiosEl = document.getElementById('film-studios');
-        if (studiosEl && film.studios) {
-            studiosEl.innerHTML = film.studios.map(s => `<span class="tag">${s}</span>`).join('');
-        }
-
-        const countriesEl = document.getElementById('film-countries');
-        if (countriesEl && film.countries) {
-            countriesEl.innerHTML = film.countries.map(c => `<span class="tag">${c}</span>`).join('');
-        }
-
-        const primaryLangEl = document.getElementById('film-primary-language');
-        if (primaryLangEl && film.languages && film.languages.primary) {
-            primaryLangEl.innerHTML = `<span class="tag">${film.languages.primary}</span>`;
-        }
-
-        const spokenLangEl = document.getElementById('film-spoken-languages');
-        if (spokenLangEl && film.languages && film.languages.spoken) {
-            spokenLangEl.innerHTML = film.languages.spoken.map(l => `<span class="tag">${l}</span>`).join('');
-        }
-
-        const genresEl = document.getElementById('film-genres');
-        if (genresEl && film.genres) {
-            genresEl.innerHTML = film.genres.map(g => `<a class="tag" href="index.html?genre=${encodeURIComponent(g)}">${g}</a>`).join('');
-        }
-
-        const themesEl = document.getElementById('film-themes');
-        if (themesEl && film.themes) {
-            themesEl.innerHTML = film.themes.map(t => `<a class="tag" href="index.html?theme=${encodeURIComponent(t)}">${t}</a>`).join('');
-        }
-
-        const releasesEl = document.getElementById('film-releases');
-        if (releasesEl && film.releases) {
-            releasesEl.innerHTML = film.releases.map(r => `
-                <tr>
-                    <td>${r.type || ''}</td>
-                    <td>${r.country || ''}</td>
-                    <td>${r.date || ''}</td>
-                    <td>${r.classification || '-'}</td>
-                </tr>
-            `).join('');
-        }
-
-    } catch (error) {
-        console.error("Error loading film:", error);
+    // ------------------------------------------------------------ film details
+    function tags(values, linkType = null) {
+        return (values || []).map(v => linkType
+            ? `<a class="tag" href="index.html?${linkType}=${encodeURIComponent(v)}">${escapeHtml(v)}</a>`
+            : `<span class="tag">${escapeHtml(v)}</span>`
+        ).join('') || '<span class="muted">-</span>';
     }
 
-    if (likeBtn) {
-        likeBtn.addEventListener('click', async () => {
-            try {
-                if (!isLiked) {
-                    await fetchAPI('/likes', {
-                        method: 'POST',
-                        body: JSON.stringify({ target_type: 'film', target_id: filmId })
-                    });
-                    isLiked = true;
-                    if (likeCountElement) likeCountElement.textContent = parseInt(likeCountElement.textContent || 0) + 1;
-                } else {
-                    await fetchAPI(`/likes/film/${filmId}`, { method: 'DELETE' });
-                    isLiked = false;
-                    if (likeCountElement) likeCountElement.textContent = Math.max(0, parseInt(likeCountElement.textContent || 0) - 1);
-                }
-                updateLikeButtonUI();
-            } catch (error) {
-                console.error("Error toggling film like:", error);
-            }
-        });
-    }
-
-    function updateLikeButtonUI() {
-        if (!likeBtn) return;
-        if (isLiked) {
-            likeBtn.textContent = "Unlike";
-            likeBtn.style.color = "red";
-        } else {
-            likeBtn.textContent = "Like";
-            likeBtn.style.color = "";
+    // one chip per person, their characters / roles joined ("Director, Writer")
+    function peopleChips(entries, detailKey) {
+        const people = new Map();
+        for (const p of entries || []) {
+            if (!people.has(p.person_id)) people.set(p.person_id, { ...p, details: [] });
+            if (p[detailKey]) people.get(p.person_id).details.push(p[detailKey]);
         }
+        if (people.size === 0) return '<li class="muted">No information.</li>';
+        // the film document has no photo path for cast and crew: photos are stored as media/people/{person_id}.jpg
+        return [...people.values()].map(p => `
+            <li>
+                <a class="person-chip" href="person.html?id=${encodeURIComponent(p.person_id)}">
+                    <img src="${mediaUrl(`people/${p.person_id}.jpg`)}" data-fallback="avatar" alt="${escapeHtml(p.name)}">
+                    <p>${escapeHtml(p.name)}<br><span class="muted">${escapeHtml(p.details.join(', '))}</span></p>
+                </a>
+            </li>
+        `).join('');
     }
 
-    const diaryForm = document.getElementById('diary-form');
-    if (diaryForm) {
-        diaryForm.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const watchedAt = document.getElementById('diary-watched-at').value;
-            const ratingValue = document.getElementById('diary-rating').value;
-            const reviewText = document.getElementById('diary-review').value;
-            const errorMsg = document.getElementById('diary-error');
-
-            const payload = {
-                film_id: parseInt(filmId),
-                watched_at: watchedAt || new Date().toISOString().split('T')[0],
-                rating: ratingValue ? parseFloat(ratingValue) : null,
-                review_text: reviewText || null
-            };
-
-            errorMsg.textContent = '';
-
-            try {
-                await fetchAPI('/diary-entries', {
-                    method: 'POST',
-                    body: JSON.stringify(payload)
-                });
-                window.location.reload();
-            } catch (error) {
-                errorMsg.textContent = error.message;
-            }
-        });
+    function releaseType(type) {
+        const t = String(type || '').replace(/_/g, ' ');
+        return t.charAt(0).toUpperCase() + t.slice(1);
     }
 
-    async function loadReviews() {
+    function showStats(film) {
+        const avg = film.average_rating;
+        $('film-stars').textContent = starsText(avg === null ? null : Math.round(avg * 2) / 2);
+        $('film-average').textContent = avg === null || avg === undefined ? 'No ratings yet' : avg.toFixed(1);
+        $('film-rating-count').textContent = (film.rating_count || 0).toLocaleString('en-US');
+        $('film-like-count').textContent = (film.like_count || 0).toLocaleString('en-US');
+        isLiked = !!film.liked_by_me;
+        updateLikeButton();
+    }
+
+    async function loadFilm() {
+        let film;
         try {
-            const popular = await fetchAPI(`/films/${filmId}/reviews/popular`);
-            renderReviews('popular-reviews-list', popular);
-            
-            const recent = await fetchAPI(`/films/${filmId}/reviews/recent`);
-            renderReviews('recent-reviews-list', recent);
+            film = await fetchAPI(filmPath);
         } catch (error) {
-            console.error("Error loading reviews:", error);
+            document.querySelector('main').innerHTML = `
+                <section>
+                    <h1>Film not found</h1>
+                    <p class="error-message">${escapeHtml(error.message)}</p>
+                    <p><a href="index.html">Back to home</a></p>
+                </section>`;
+            return false;
         }
+
+        document.title = `${film.title} - MONEODISBOXD`;
+        $('film-title').textContent = film.title || '';
+        $('film-year').textContent = film.year || '';
+        $('film-synopsis').textContent = film.synopsis || 'No synopsis available.';
+        const poster = $('film-poster');
+        poster.dataset.fallback = 'poster';
+        poster.alt = `${film.title} poster`;
+        poster.src = mediaUrl(film.poster);
+        showStats(film);
+
+        $('cast-list').innerHTML = peopleChips(film.cast, 'character');
+        $('crew-list').innerHTML = peopleChips(film.crew, 'role');
+
+        $('film-studios').innerHTML = tags(film.studios);
+        $('film-countries').innerHTML = tags(film.countries);
+        $('film-primary-language').innerHTML = tags(film.languages?.primary ? [film.languages.primary] : []);
+        $('film-spoken-languages').innerHTML = tags(film.languages?.spoken);
+        $('film-genres').innerHTML = tags(film.genres, 'genre');
+        $('film-themes').innerHTML = tags(film.themes, 'theme');
+
+        const releases = film.releases || [];
+        $('film-releases').innerHTML = releases.length
+            ? releases.map(r => `
+                <tr>
+                    <td>${escapeHtml(releaseType(r.type))}</td>
+                    <td>${escapeHtml(r.country || '-')}</td>
+                    <td>${escapeHtml(formatDate(r.date) || '-')}</td>
+                    <td>${escapeHtml(r.classification || '-')}</td>
+                </tr>`).join('')
+            : '<tr><td colspan="4" class="muted">No release information.</td></tr>';
+        return true;
     }
 
-    function renderReviews(containerId, reviews) {
-        const container = document.getElementById(containerId);
-        if (!container) return;
-        
-        container.innerHTML = '';
+    // refresh only the counters (after a rating or a like)
+    async function reloadStats() {
+        try { showStats(await fetchAPI(filmPath)); } catch (error) { console.error('Error reloading stats:', error); }
+    }
 
-        if (!reviews || reviews.length === 0) {
-            container.innerHTML = '<p>No reviews yet.</p>';
-            return;
+    // ---------------------------------------------------------------- film like
+    function updateLikeButton() {
+        likeBtn.textContent = isLiked ? '♥ Unlike' : '♥ Like';
+    }
+
+    likeBtn.addEventListener('click', async () => {
+        likeBtn.disabled = true;
+        try {
+            const result = isLiked
+                ? await fetchAPI(`/likes/film/${encodeURIComponent(filmId)}`, { method: 'DELETE' })
+                : await fetchAPI('/likes', { method: 'POST', body: JSON.stringify({ target_type: 'film', target_id: filmId }) });
+            isLiked = result.liked;
+            $('film-like-count').textContent = result.like_count.toLocaleString('en-US');
+            updateLikeButton();
+        } catch (error) {
+            alert(`Could not update the like: ${error.message}`);
+            reloadStats();   // e.g. liked meanwhile in another tab: show the real state
+        } finally {
+            likeBtn.disabled = false;
         }
+    });
 
-        reviews.forEach(r => {
-            const article = document.createElement('article');
-            article.className = 'review';
-            
-            const actualReviewId = r.id || r.review_id || r._id;
-            article.dataset.reviewId = actualReviewId;
+    // ------------------------------------------------------------- add to diary
+    const diaryForm = $('diary-form');
+    const diaryMsg = $('diary-error');
+    const watchedInput = $('diary-watched-at');
+    watchedInput.max = todayLocal();
 
-            const avatarUrl = r.profile_picture ? `http://localhost:8000/media/${r.profile_picture}` : fallbackAvatar;
-            
-            let stars = '';
-            if (r.rating) {
-                const full = Math.floor(r.rating);
-                const half = r.rating % 1 !== 0;
-                stars = '★'.repeat(full) + (half ? '½' : '');
-            }
+    diaryForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const rating = $('diary-rating').value;
+        const reviewText = $('diary-review').value.trim();
 
-            let commentsHtml = '';
-            if (r.comments && r.comments.length > 0) {
-                commentsHtml = r.comments.map(c => `
-                    <li class="comment">
-                        <p><a href="profile.html?id=${c.user_id}">${c.username || 'User'}</a> ${c.text}</p>
-                    </li>
-                `).join('');
-            }
+        // film_id is a string in the API; empty optional fields are left out
+        const payload = { film_id: String(filmId) };
+        // no date: today in the user's time zone (the API default would be the UTC day)
+        payload.watched_at = watchedInput.value || todayLocal();
+        if (rating) payload.rating = parseFloat(rating);
+        if (reviewText) payload.review_text = reviewText;
 
-            const isReviewLiked = r.liked_by_me || false;
+        diaryMsg.textContent = '';
+        diaryMsg.classList.remove('success-message');
+        const submitBtn = diaryForm.querySelector('button[type="submit"]');
+        submitBtn.disabled = true;
+        try {
+            const result = await fetchAPI('/diary-entries', { method: 'POST', body: JSON.stringify(payload) });
+            diaryForm.reset();
+            diaryMsg.classList.add('success-message');
+            diaryMsg.textContent = result.is_review ? 'Added to your diary, with your review.' : 'Added to your diary.';
+            reloadStats();
+            loadReviews();
+        } catch (error) {
+            diaryMsg.textContent = error.message;
+        } finally {
+            submitBtn.disabled = false;
+        }
+    });
 
-            article.innerHTML = `
-                <img class="avatar" src="${avatarUrl}" alt="${r.username}">
+    // ------------------------------------------------------------------ reviews
+    function reviewHtml(r) {
+        const name = escapeHtml(r.username || 'User');
+        const comments = (r.comments || []).map(c => `
+            <li class="comment">
+                <p><a href="profile.html?id=${encodeURIComponent(c.user_id)}">${escapeHtml(c.username || 'User')}</a> ${escapeHtml(c.text)}</p>
+            </li>`).join('');
+        return `
+            <article class="review" data-review-id="${escapeHtml(r.review_id)}" data-liked="${r.liked_by_me ? 'true' : 'false'}">
+                <img class="avatar" src="${mediaUrl(r.profile_picture, FALLBACK_AVATAR)}" data-fallback="avatar" alt="${name}">
                 <div class="review-body">
                     <div class="review-meta">
-                        <a href="profile.html?id=${r.user_id}">${r.username || 'User'}</a>
-                        <span class="stars">${stars}</span>
+                        <a href="profile.html?id=${encodeURIComponent(r.user_id)}">${name}</a>
+                        <span class="stars">${starsText(r.rating)}</span>
+                        <span class="muted">${escapeHtml(formatDate(r.created_at))}</span>
                     </div>
-                    <p class="review-text">${r.review_text || ''}</p>
+                    <p class="review-text">${escapeHtml(r.review_text)}</p>
                     <div class="review-actions">
-                        <button type="button" class="btn btn-orange btn-small review-like-btn" data-liked="${isReviewLiked}" style="color: ${isReviewLiked ? 'red' : ''};">${isReviewLiked ? 'Unlike' : 'Like'}</button>
+                        <button type="button" class="btn btn-orange btn-small review-like-btn">${r.liked_by_me ? '♥ Unlike' : '♥ Like'}</button>
                         <span class="likes"><span class="review-like-count">${r.like_count || 0}</span> likes</span>
                     </div>
-                    <ul class="comments">${commentsHtml}</ul>
+                    <ul class="comments">${comments}</ul>
                     <form class="comment-form form-inline">
-                        <input type="text" name="text" placeholder="Write a comment...">
+                        <input type="text" name="text" placeholder="Write a comment..." maxlength="1000" required>
                         <button type="submit" class="btn btn-small">Comment</button>
                     </form>
+                    <p class="error-message comment-error"></p>
                 </div>
-            `;
-            container.appendChild(article);
-        });
-
-        attachReviewEvents(container);
+            </article>`;
     }
 
-    function attachReviewEvents(container) {
-        const likeBtns = container.querySelectorAll('.review-like-btn');
-        likeBtns.forEach(btn => {
-            btn.addEventListener('click', async (e) => {
-                e.preventDefault();
-                const article = btn.closest('.review');
-                const reviewId = article.dataset.reviewId;
-                const countSpan = article.querySelector('.review-like-count');
-                
-                const currentlyLiked = btn.dataset.liked === "true";
+    async function loadReviewList(kind) {
+        const container = $(`${kind}-reviews-list`);
+        try {
+            const reviews = await fetchAPI(`${filmPath}/reviews/${kind}`);
+            container.innerHTML = reviews.length ? reviews.map(reviewHtml).join('') : '<p class="muted">No reviews yet.</p>';
+        } catch (error) {
+            showMessage(container, `Could not load the reviews: ${error.message}`);
+        }
+    }
 
-                try {
-                    if (!currentlyLiked) {
-                        await fetchAPI('/likes', {
-                            method: 'POST',
-                            body: JSON.stringify({ target_type: 'review', target_id: reviewId })
-                        });
-                        btn.dataset.liked = "true";
-                        btn.textContent = "Unlike";
-                        btn.style.color = "red";
-                        if (countSpan) countSpan.textContent = parseInt(countSpan.textContent || 0) + 1;
-                    } else {
-                        await fetchAPI(`/likes/review/${reviewId}`, {
-                            method: 'DELETE'
-                        });
-                        btn.dataset.liked = "false";
-                        btn.textContent = "Like";
-                        btn.style.color = "";
-                        if (countSpan) countSpan.textContent = Math.max(0, parseInt(countSpan.textContent || 0) - 1);
-                    }
-                } catch (err) {
-                    console.error("Error toggling review like:", err);
+    function loadReviews() {
+        return Promise.all([loadReviewList('popular'), loadReviewList('recent')]);
+    }
+
+    // likes and comments of reviews, one listener per list
+    for (const kind of ['popular', 'recent']) {
+        const container = $(`${kind}-reviews-list`);
+
+        container.addEventListener('click', async (e) => {
+            const btn = e.target.closest('.review-like-btn');
+            if (!btn) return;
+            const article = btn.closest('.review');
+            const reviewId = article.dataset.reviewId;
+            const liked = article.dataset.liked === 'true';
+            btn.disabled = true;
+            try {
+                if (liked) {
+                    await fetchAPI(`/likes/review/${encodeURIComponent(reviewId)}`, { method: 'DELETE' });
+                } else {
+                    await fetchAPI('/likes', { method: 'POST', body: JSON.stringify({ target_type: 'review', target_id: reviewId }) });
                 }
-            });
+            } catch (error) {
+                article.querySelector('.comment-error').textContent = `Could not update the like: ${error.message}`;
+            }
+            loadReviews();   // the review can be in both lists, and the popular order changes
         });
 
-        const commentForms = container.querySelectorAll('.comment-form');
-        commentForms.forEach(form => {
-            form.addEventListener('submit', async (e) => {
-                e.preventDefault();
-                const article = form.closest('.review');
-                const reviewId = article.dataset.reviewId;
-                const input = form.querySelector('input[name="text"]');
-                if (!input || !input.value.trim()) return;
-                try {
-                    await fetchAPI(`/diary-entries/${reviewId}/comments`, {
-                        method: 'POST',
-                        body: JSON.stringify({ text: input.value })
-                    });
-                    window.location.reload();
-                } catch (err) {
-                    console.error("Error commenting:", err);
-                }
-            });
+        container.addEventListener('submit', async (e) => {
+            const form = e.target.closest('.comment-form');
+            if (!form) return;
+            e.preventDefault();
+            const article = form.closest('.review');
+            const input = form.querySelector('input[name="text"]');
+            const text = input.value.trim();
+            if (!text) return;
+            form.querySelector('button').disabled = true;
+            try {
+                await fetchAPI(`/diary-entries/${encodeURIComponent(article.dataset.reviewId)}/comments`, {
+                    method: 'POST',
+                    body: JSON.stringify({ text })
+                });
+                loadReviews();
+            } catch (error) {
+                article.querySelector('.comment-error').textContent = `Could not post the comment: ${error.message}`;
+                form.querySelector('button').disabled = false;
+            }
         });
     }
 
-    loadReviews();
+    // ---------------------------------------------------------------------- start
+    // clear the HTML placeholders while loading
+    for (const id of ['cast-list', 'crew-list']) showMessage($(id), 'Loading...');
+    for (const id of ['popular-reviews-list', 'recent-reviews-list']) showMessage($(id), 'Loading...');
+    $('film-releases').innerHTML = '';
+    $('film-title').textContent = 'Loading...';
+    for (const id of ['film-year', 'film-synopsis', 'film-stars', 'film-average', 'film-rating-count', 'film-like-count']) {
+        $(id).textContent = '';
+    }
+    for (const id of ['film-studios', 'film-countries', 'film-primary-language', 'film-spoken-languages', 'film-genres', 'film-themes']) {
+        $(id).innerHTML = '';
+    }
+    $('film-poster').src = FALLBACK_POSTER;
+
+    loadFilm().then(found => { if (found) loadReviews(); });
 });

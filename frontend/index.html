@@ -18,6 +18,7 @@
       <a href="index.html" class="active">Home</a>
       <!-- DYNAMIC: link to the logged user's profile (profile.html?id={user_id}) -->
       <a href="profile.html" id="nav-profile">Profile</a>
+      <a href="login.html" id="nav-logout">Log out</a>
     </nav>
   </header>
 
@@ -44,7 +45,7 @@
     </section>
 
     <!-- DYNAMIC: results of the search or of the genre / theme list, shown only after a search -->
-    <section id="search-results">
+    <section id="search-results" hidden>
       <!-- DYNAMIC: title of the results, e.g. "Results for ..." or "Films of the genre ..." -->
       <h2 id="search-results-title">Films of the genre Science Fiction</h2>
       <!-- DYNAMIC: list of found films (repeat .poster-card for each film) -->

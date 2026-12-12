@@ -27,7 +27,7 @@ A mini-project combining three different NoSQL databases to build a Letterboxd-l
 
 ### 1. Prerequisites
 * Docker and Docker Compose installed on your machine.
-* (Optional) VS Code with the "Live Server" extension for the frontend.
+* To open the frontend: VS Code with the "Live Server" extension (Ritwick Dey), or one of the alternatives given in [Running the Frontend Demo](#running-the-frontend-demo).
 
 ### 2. Setup Environment Variables
 Copy the example environment file to create your local `.env`. Note: The `.env` file is securely ignored by Git. You can keep the default values for a local demo.
@@ -59,10 +59,23 @@ http://localhost:8000/docs
 
 ## Running the Frontend Demo
 
-The frontend is a static demo connected to the API.
-1. Open the `frontend/` folder in VS Code.
-2. Right-click on `frontend/index.html` and select "Open with Live Server".
-3. It will open on http://127.0.0.1:5500/frontend/index.html.
+The frontend (`frontend/`) is a static HTML/CSS/JavaScript demo. All its data comes from the API, so **the API must be running** (steps 3 and 4 above) before you open it: otherwise the pages stay empty and show an error message.
+
+1. Open the project folder (the repository root, which contains `frontend/`) in VS Code.
+2. In the Explorer, right-click `frontend/index.html` and select **Open with Live Server**. Your browser opens the page.
+3. You are redirected to the login page: log in with the test account below, or create an account.
+
+The frontend calls the API at `http://localhost:8000` (the `API_URL` constant in `frontend/js/api.js`). Posters, photos and avatars are loaded from the API too (`/media/...`), so the folder opened by Live Server does not matter for images.
+
+### Without VS Code
+
+Live Server is only a small local web server: any other one works the same way, the API accepts requests from any address.
+
+* **Python** (installed on most Linux and macOS machines): from the repository root, run `python3 -m http.server 5500` (`python` on Windows), then open `http://localhost:5500/frontend/index.html`. Keep the terminal open while you use the site, `Ctrl+C` stops it.
+* **Node.js**: from the repository root, run `npx serve -l 5500 .`, then open the same address.
+* **No server at all**: open `frontend/index.html` directly in the browser (double-click it). This works in Chrome; a web server is still the recommended way, as some browsers restrict pages opened from files.
+
+Pages: `login.html` (log in / create an account), `index.html` (home: trending films, recommendations, search), `film.html?id=...`, `person.html?id=...` and `profile.html?id=...` (your own profile when there is no id).
 
 ---
 

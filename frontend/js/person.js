@@ -1,71 +1,60 @@
 document.addEventListener('DOMContentLoaded', async () => {
-    const token = localStorage.getItem('token');
-    if (!token) {
-        window.location.href = 'login.html';
-        return;
-    }
+    if (!requireLogin()) return;
 
-    const urlParams = new URLSearchParams(window.location.search);
-    const personId = urlParams.get('id');
-
+    const personId = new URLSearchParams(window.location.search).get('id');
     if (!personId) {
         window.location.href = 'index.html';
         return;
     }
 
+    const $ = (id) => document.getElementById(id);
+    const actedList = $('acted-in-list');
+    const workedList = $('worked-on-list');
+
+    // clear the HTML placeholders while loading
+    $('person-name').textContent = 'Loading...';
+    $('person-birth-date').parentElement.hidden = true;
+    $('person-biography').textContent = '';
+    $('person-photo').src = FALLBACK_PHOTO;
+    showMessage(actedList, 'Loading...');
+    showMessage(workedList, 'Loading...');
+
+    // one card per film, the characters / roles joined ("Director, Writer")
+    // the person page has no poster path for its films: posters are stored as media/posters/{film_id}.jpg
+    function filmCards(films, detailKey, prefix, emptyText) {
+        const byFilm = new Map();
+        for (const f of films || []) {
+            if (!byFilm.has(f.film_id)) byFilm.set(f.film_id, { ...f, poster: `posters/${f.film_id}.jpg`, details: [] });
+            if (f[detailKey]) byFilm.get(f.film_id).details.push(f[detailKey]);
+        }
+        if (byFilm.size === 0) return `<li class="muted">${emptyText}</li>`;
+        return [...byFilm.values()].map(f => filmCardHtml(f,
+            f.details.length ? `<p class="muted">${prefix}${escapeHtml(f.details.join(', '))}</p>` : ''
+        )).join('');
+    }
+
     try {
-        const person = await fetchAPI(`/people/${personId}`);
-        
-        const nameEl = document.getElementById('person-name') || document.querySelector('h1');
-        if (nameEl) nameEl.textContent = person.name || 'Unknown';
+        const person = await fetchAPI(`/people/${encodeURIComponent(personId)}`);
 
-        const bioEl = document.getElementById('person-bio') || document.getElementById('bio') || document.getElementById('person-biography');
-        if (bioEl) bioEl.textContent = person.biography || 'No biography available.';
-
-        const birthEl = document.getElementById('person-birth') || document.getElementById('birth-date') || document.getElementById('birth');
-        if (birthEl) birthEl.textContent = person.birth_date ? `Born on ${person.birth_date.split(' ')[0]}` : '';
-
-        const photoEl = document.getElementById('person-photo') || document.querySelector('.profile-picture') || document.querySelector('.page-header-poster');
-        if (photoEl && person.photo) {
-            photoEl.src = `http://localhost:8000/media/${person.photo}`;
-            photoEl.onerror = () => { 
-                photoEl.src = "data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='300'%3E%3Crect width='100%25' height='100%25' fill='%232a2a2a'/%3E%3Ctext x='50%25' y='50%25' fill='%23888' font-family='sans-serif' font-size='18' text-anchor='middle'%3ENo Photo%3C/text%3E%3C/svg%3E"; 
-            };
+        document.title = `${person.name} - MONEODISBOXD`;
+        $('person-name').textContent = person.name || 'Unknown';
+        $('person-biography').textContent = person.biography || 'No biography available.';
+        if (person.birth_date) {
+            $('person-birth-date').textContent = formatDate(person.birth_date);
+            $('person-birth-date').parentElement.hidden = false;
         }
 
-        const castList = document.getElementById('acted-in-list') || document.getElementById('acted-list');
-        if (castList) {
-            if (person.acted_in && person.acted_in.length > 0) {
-                castList.innerHTML = person.acted_in.map(f => `
-                    <li class="poster-card">
-                        <a href="film.html?id=${f.film_id}">
-                            <p><span class="poster-title">${f.title}</span> ${f.year}</p>
-                            <p class="muted">${f.character ? 'as ' + f.character : ''}</p>
-                        </a>
-                    </li>
-                `).join('');
-            } else {
-                castList.innerHTML = '<li>No acting roles.</li>';
-            }
-        }
+        const photo = $('person-photo');
+        photo.dataset.fallback = 'photo';
+        photo.alt = person.name || '';
+        photo.src = mediaUrl(person.photo, FALLBACK_PHOTO);
 
-        const crewList = document.getElementById('worked-on-list') || document.getElementById('worked-list');
-        if (crewList) {
-            if (person.worked_on && person.worked_on.length > 0) {
-                crewList.innerHTML = person.worked_on.map(f => `
-                    <li class="poster-card">
-                        <a href="film.html?id=${f.film_id}">
-                            <p><span class="poster-title">${f.title}</span> ${f.year}</p>
-                            <p class="muted">${f.role || ''}</p>
-                        </a>
-                    </li>
-                `).join('');
-            } else {
-                crewList.innerHTML = '<li>No crew roles.</li>';
-            }
-        }
-
+        actedList.innerHTML = filmCards(person.acted_in, 'character', 'as ', 'No acting roles.');
+        workedList.innerHTML = filmCards(person.worked_on, 'role', '', 'No crew roles.');
     } catch (error) {
-        console.error("Error loading person:", error);
+        $('person-name').textContent = 'Person not found';
+        $('person-biography').textContent = error.message;
+        showMessage(actedList, '-');
+        showMessage(workedList, '-');
     }
 });
