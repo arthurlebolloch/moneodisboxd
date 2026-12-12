@@ -1,11 +1,20 @@
 from fastapi import Depends, FastAPI
 from fastapi.staticfiles import StaticFiles
-
+from fastapi.middleware.cors import CORSMiddleware
 from api.db import mongo_client, neo4j_driver, redis_client
 from api.routers import auth, diary, films, likes, recommendations, social, users
 from api.security import current_user
 
 app = FastAPI(title="Film Social API")
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],  # Autorise toutes les adresses (Live Server, etc.)
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
 
 # everything needs a logged user, except login and account creation (routers/auth.py)
 logged = [Depends(current_user)]
