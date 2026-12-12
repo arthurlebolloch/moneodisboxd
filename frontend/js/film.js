@@ -42,10 +42,10 @@ document.addEventListener('DOMContentLoaded', async () => {
         const castList = document.getElementById('cast-list');
         if (castList && film.cast && film.cast.length > 0) {
             castList.innerHTML = film.cast.map(c => {
-                const personPhoto = c.photo ? `http://localhost:8000/media/${c.photo}` : fallbackAvatar;
+                const personPhoto = `http://localhost:8000/media/people/${c.person_id}.jpg`;
                 return `
                     <li>
-                        <a class="person-chip" href="person.html?id=${c.person_id || c.id}">
+                        <a class="person-chip" href="person.html?id=${c.person_id}">
                             <img src="${personPhoto}" onerror="this.src='${fallbackAvatar}'" alt="${c.name}">
                             <p>${c.name}<br><span class="muted">${c.character || ''}</span></p>
                         </a>
@@ -57,10 +57,10 @@ document.addEventListener('DOMContentLoaded', async () => {
         const crewList = document.getElementById('crew-list');
         if (crewList && film.crew && film.crew.length > 0) {
             crewList.innerHTML = film.crew.map(c => {
-                const personPhoto = c.photo ? `http://localhost:8000/media/${c.photo}` : fallbackAvatar;
+                const personPhoto = `http://localhost:8000/media/people/${c.person_id}.jpg`;
                 return `
                     <li>
-                        <a class="person-chip" href="person.html?id=${c.person_id || c.id}">
+                        <a class="person-chip" href="person.html?id=${c.person_id}">
                             <img src="${personPhoto}" onerror="this.src='${fallbackAvatar}'" alt="${c.name}">
                             <p>${c.name}<br><span class="muted">${c.role || ''}</span></p>
                         </a>
